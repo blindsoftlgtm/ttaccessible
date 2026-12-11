@@ -536,8 +536,9 @@ final class ChannelFilesViewController: NSViewController {
 
         connectionController.deleteChannelFile(channelID: file.channelID, fileID: file.id) { [weak self] result in
             guard let self else { return }
-            if case .failure(let error) = result {
-                self.presentActionError(error)
+            switch result {
+            case .success: self.announce(L10n.format("files.delete.mine", file.name))
+            case .failure(let error): self.presentActionError(error)
             }
         }
     }

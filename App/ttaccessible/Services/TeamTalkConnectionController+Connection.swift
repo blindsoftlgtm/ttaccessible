@@ -975,14 +975,14 @@ extension TeamTalkConnectionController {
             case CLIENTEVENT_CMD_FILE_NEW:
                 if connectedRecord != nil {
                     if isSuppressingFileHistoryLocked == false {
-                        appendFileHistoryLocked(message.remotefile, isAdded: true, instance: instance, record: connectedRecord!)
+                        appendFileHistoryLocked(message.remotefile, isAdded: true, instance: instance)
                     }
                     publishInvalidation.formUnion([.channelFiles, .history])
                 }
             case CLIENTEVENT_CMD_FILE_REMOVE:
                 if connectedRecord != nil {
                     if isSuppressingFileHistoryLocked == false {
-                        appendFileHistoryLocked(message.remotefile, isAdded: false, instance: instance, record: connectedRecord!)
+                        appendFileHistoryLocked(message.remotefile, isAdded: false, instance: instance)
                     }
                     publishInvalidation.formUnion([.channelFiles, .history])
                 }
@@ -1557,14 +1557,14 @@ extension TeamTalkConnectionController {
             case CLIENTEVENT_CMD_FILE_NEW:
                 if let connectedRecord {
                     if isSuppressingFileHistoryLocked == false {
-                        appendFileHistoryLocked(message.remotefile, isAdded: true, instance: instance, record: connectedRecord)
+                        appendFileHistoryLocked(message.remotefile, isAdded: true, instance: instance)
                     }
                     publishSessionLocked(instance: instance, record: connectedRecord)
                 }
             case CLIENTEVENT_CMD_FILE_REMOVE:
                 if let connectedRecord {
                     if isSuppressingFileHistoryLocked == false {
-                        appendFileHistoryLocked(message.remotefile, isAdded: false, instance: instance, record: connectedRecord)
+                        appendFileHistoryLocked(message.remotefile, isAdded: false, instance: instance)
                     }
                     publishSessionLocked(instance: instance, record: connectedRecord)
                 }

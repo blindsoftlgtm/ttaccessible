@@ -181,20 +181,25 @@ extension TeamTalkConnectionController {
     func appendFileHistoryLocked(
         _ file: RemoteFile,
         isAdded: Bool,
-        instance: UnsafeMutableRawPointer,
-        record: SavedServerRecord
+        instance: UnsafeMutableRawPointer
     ) {
         guard isSuppressingFileHistoryLocked == false else {
             return
         }
         let username = ttString(from: file.szUsername)
-        let actorName = historyActorNameLocked(username: username, instance: instance, record: record)
-        let key = isAdded ? "history.fileAdded" : "history.fileRemoved"
+        var matches: [(Int32, String)] = []
+        if isAdded, !username.isEmpty,
+           TT_GetMyUserRights(instance) & UInt32(USERRIGHT_VIEW_ALL_USERS.rawValue) != 0 {
+            for user in fetchServerUsersLocked(instance: instance) where ttString(from: user.szUsername) == username {
+                matches.append((user.nUserID, displayName(for: user)))
+            }
+        }
+        let attribution = FileAttribution.resolve(added: isAdded, username: username, matches: matches)
         appendHistoryLocked(
             kind: isAdded ? .fileAdded : .fileRemoved,
-            message: L10n.format(key, actorName, ttString(from: file.szFileName)),
+            message: attribution.message(file: ttString(from: file.szFileName)),
             channelID: file.nChannelID,
-            userID: userIDForUsernameLocked(username, instance: instance)
+            userID: attribution.userID
         )
         if file.nChannelID == TT_GetMyChannelID(instance) {
             SoundPlayer.shared.play(.fileUpdate)
@@ -316,36 +321,34 @@ extension TeamTalkConnectionController {
         let name = ttString(from: channel.szName)
         return name.isEmpty ? L10n.text("connectedServer.channel.rootName") : name
     }
+}
 
-    func historyActorNameLocked(
-        username: String,
-        instance: UnsafeMutableRawPointer,
-        record: SavedServerRecord
-    ) -> String {
-        guard username.isEmpty == false else {
-            return L10n.text("history.unknownUser")
-        }
+// RemoteFile describes the upload even on removal. Its username is an
+// account, which can be shared by several simultaneous sessions.
+nonisolated enum FileAttribution: Equatable {
+    case removed
+    case anonymous
+    case account(String)
+    case session(Int32, String)
 
-        if username == record.username {
-            return L10n.text("chat.sender.you")
-        }
-
-        var user = User()
-        if username.withCString({ TT_GetUserByUsername(instance, $0, &user) != 0 }) {
-            return displayName(for: user)
-        }
-        return username
+    static func resolve(added: Bool, username: String, matches: [(Int32, String)]) -> Self {
+        guard added else { return .removed }
+        guard !username.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return .anonymous }
+        guard matches.count == 1, let match = matches.first else { return .account(username) }
+        return .session(match.0, match.1)
     }
 
-    func userIDForUsernameLocked(_ username: String, instance: UnsafeMutableRawPointer) -> Int32? {
-        guard username.isEmpty == false else {
-            return nil
-        }
+    var userID: Int32? {
+        if case let .session(id, _) = self { return id }
+        return nil
+    }
 
-        var user = User()
-        guard username.withCString({ TT_GetUserByUsername(instance, $0, &user) != 0 }) else {
-            return nil
+    func message(file: String) -> String {
+        switch self {
+        case .removed: return L10n.format("history.fileRemoved", file)
+        case .anonymous: return L10n.format("history.fileAnonymous", file)
+        case .account(let name): return L10n.format("history.fileAccount", name, file)
+        case .session(_, let name): return L10n.format("history.fileAdded", name, file)
         }
-        return user.nUserID
     }
 }

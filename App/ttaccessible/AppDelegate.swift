@@ -1948,6 +1948,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         folder.stopAccessingSecurityScopedResource()
     }
 
+    @available(macOS 14, *)
+    func toggleVoiceTracking() {
+        let tracking = HeadTracking.shared
+        tracking.enabled.toggle()
+        let state = tracking.enabled ? "on" : "off"
+        var message = L10n.text("preferences.audio.tracking." + state)
+        if tracking.enabled { message += " " + L10n.text("preferences.audio.tracking." + tracking.status) }
+        announceWithVoiceOver(message)
+    }
+
     func toggleHearMyself() {
         guard menuState.mode == .connectedServer else { return }
         connectionController.toggleHearMyself { [weak self] enabled in

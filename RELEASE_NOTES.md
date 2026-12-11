@@ -1,3 +1,7 @@
+## v1.13.0-rc.1 (build 65) — 2026-12-11
+
+Press Command-Shift-T on macOS 14 or later to toggle head tracking for voices. VoiceOver reports the setting and tracking status. File announcements no longer credit the uploader for a deletion. Your own successful deletions get a separate confirmation. Shared or unverifiable upload accounts are reported without guessing a nickname.
+
 ## v1.13.0-beta.8 (build 64) — 2026-12-11
 
 On macOS 14 or later, select stereo Bluetooth headphones in Audio preferences and enable **Head tracking for voices**. Connect to a server, allow motion access, face forward and choose **Recentre voices**. Incoming voices use horizontal timing and level cues. Manual pan sets the speaker angle. Media and microphone monitoring stay unchanged. Playback returns to the ordinary mix if motion stops. This fork checks for signed updates from blindsoftlgtm/ttaccessible.

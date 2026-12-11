@@ -68,6 +68,7 @@ the one selected in the channel tree.
 | Shift-Command-A | Turn the microphone on or off |
 | Command-M | Mute or unmute the master volume |
 | Shift-Command-H | Hear yourself |
+| Shift-Command-T | Toggle head tracking for voices (macOS 14 or later) |
 | F9 | Announce the audio status |
 | Command-R | Start or stop recording a single mixed file |
 | Shift-Command-R | Start recording in the preferred mode (Command-R stops it) |

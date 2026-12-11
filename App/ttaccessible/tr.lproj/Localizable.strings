@@ -771,7 +771,11 @@
 "history.subscriptionChanged" = "%1$@, %2$@ ayarını %3$@ duruma getirdi.";
 "history.interceptSubscriptionChanged" = "%1$@, %2$@ ayarını %3$@ duruma getirdi.";
 "history.fileAdded" = "%@, %@ adlı dosyayı ekledi.";
-"history.fileRemoved" = "%@, %@ adlı dosyayı sildi.";
+"history.fileRemoved" = "Dosya silindi: %@.";
+"history.fileAnonymous" = "Dosya eklendi: %@.";
+"history.fileAccount" = "%@ hesabı %@ dosyasını ekledi.";
+"files.delete.mine" = "%@ dosyasını sildiniz.";
+"preferences.audio.tracking.off" = "Baş takibi kapalı.";
 "history.transmissionBlocked" = "İletim, kanal operatörü tarafından engellendi.";
 "history.transmissionAllowed" = "İletime kanal operatörü tarafından izin verildi.";
 "history.microphoneStalled" = "Mikrofonunuz artık iletilmiyordu. Yeniden başlatıldı.";
@@ -1347,3 +1351,4 @@
 "preferences.audio.tracking.active" = "Baş takibi etkin. Sesleri ortalamak için karşıya bakın.";
 "preferences.audio.tracking.denied" = "Gizlilik ve Güvenlik ayarlarında hareket erişimine izin verin.";
 "preferences.audio.tracking.centre" = "Sesleri ortala";
+"preferences.audio.tracking.on" = "Baş takibi açık.";

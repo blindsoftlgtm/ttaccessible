@@ -537,6 +537,13 @@ struct ttaccessibleApp: App {
                 .keyboardShortcut("m", modifiers: [.command, .option])
                 .disabled(menuState.mode != .connectedServer || !menuState.isMediaStreamingActive)
 
+                if #available(macOS 14, *) {
+                    Button(L10n.text("preferences.audio.tracking")) {
+                        appDelegate.toggleVoiceTracking()
+                    }
+                    .keyboardShortcut("t", modifiers: [.command, .shift])
+                }
+
                 Button(L10n.text("shortcuts.hearMyself")) {
                     appDelegate.toggleHearMyself()
                 }

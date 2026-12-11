@@ -771,7 +771,11 @@
 "history.subscriptionChanged" = "%1$@ изменил %2$@ на %3$@.";
 "history.interceptSubscriptionChanged" = "%1$@ изменил %2$@ на %3$@.";
 "history.fileAdded" = "%@ добавил файл %@.";
-"history.fileRemoved" = "%@ удалил файл %@.";
+"history.fileRemoved" = "Файл удалён: %@.";
+"history.fileAnonymous" = "Файл добавлен: %@.";
+"history.fileAccount" = "С учётной записи %@ добавлен файл %@.";
+"files.delete.mine" = "Вы удалили файл %@.";
+"preferences.audio.tracking.off" = "Отслеживание головы выключено.";
 "history.transmissionBlocked" = "Передача заблокирована оператором канала.";
 "history.transmissionAllowed" = "Передача разрешена оператором канала.";
 "history.microphoneStalled" = "Передача с микрофона остановилась. Микрофон перезапущен.";
@@ -1347,3 +1351,4 @@
 "preferences.audio.tracking.active" = "Отслеживание включено. Смотрите прямо для центрирования голосов.";
 "preferences.audio.tracking.denied" = "Разрешите доступ к движению в настройках конфиденциальности и безопасности.";
 "preferences.audio.tracking.centre" = "Центрировать голоса";
+"preferences.audio.tracking.on" = "Отслеживание головы включено.";

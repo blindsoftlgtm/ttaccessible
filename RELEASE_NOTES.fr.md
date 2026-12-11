@@ -1,3 +1,7 @@
+## v1.13.0-rc.1 (build 65) — 11/12/2026
+
+Commande + Maj + T active ou désactive le suivi de la tête sous macOS 14 ou ultérieur. VoiceOver annonce son état. Les suppressions ne sont plus attribuées à la personne qui a envoyé le fichier. Vos suppressions sont confirmées séparément. Pour les comptes partagés ou incertains, seul le compte est annoncé.
+
 ## v1.13.0-beta.8 (build 64) — 11/12/2026
 
 Sous macOS 14 ou version ultérieure, sélectionnez un casque stéréo Bluetooth et activez **Suivi de la tête pour les voix** dans les préférences audio. Connectez-vous, autorisez le mouvement, regardez devant vous et choisissez **Recentrer les voix**. Le mixage habituel reprend si le suivi s’arrête. Les mises à jour signées proviennent de blindsoftlgtm/ttaccessible.

@@ -771,7 +771,11 @@
 "history.subscriptionChanged" = "%1$@ changed %2$@ to %3$@.";
 "history.interceptSubscriptionChanged" = "%1$@ changed %2$@ to %3$@.";
 "history.fileAdded" = "%@ added the file %@.";
-"history.fileRemoved" = "%@ removed the file %@.";
+"history.fileRemoved" = "File removed: %@.";
+"history.fileAnonymous" = "File added: %@.";
+"history.fileAccount" = "Account %@ added the file %@.";
+"files.delete.mine" = "You deleted %@.";
+"preferences.audio.tracking.off" = "Voice head tracking off.";
 "history.transmissionBlocked" = "Transmission blocked by the channel operator.";
 "history.transmissionAllowed" = "Transmission allowed by the channel operator.";
 "history.microphoneStalled" = "Your microphone had stopped being transmitted. It has been restarted.";
@@ -1347,3 +1351,4 @@
 "preferences.audio.tracking.active" = "Tracking head turns. Face forward to recentre voices.";
 "preferences.audio.tracking.denied" = "Allow Motion & Fitness in Privacy & Security to track head turns.";
 "preferences.audio.tracking.centre" = "Recentre voices";
+"preferences.audio.tracking.on" = "Voice head tracking on.";

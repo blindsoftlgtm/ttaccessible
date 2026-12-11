@@ -68,6 +68,7 @@ s'appliquent à celle qui est sélectionnée dans l'arbre des canaux.
 | Maj + Commande + A | Activer ou couper le micro |
 | Commande + M | Couper ou rétablir le volume principal |
 | Maj + Commande + H | S'entendre soi-même |
+| Maj + Commande + T | Activer ou désactiver le suivi de la tête pour les voix (macOS 14 ou ultérieur) |
 | F9 | Annoncer l'état audio |
 | Commande + R | Démarrer ou arrêter l'enregistrement d'un fichier mixé |
 | Maj + Commande + R | Démarrer l'enregistrement selon le mode choisi (Commande + R l'arrête) |
