@@ -478,7 +478,7 @@
 					"$(SRCROOT)/../Vendor/TeamTalk",
 					"$(SRCROOT)/../Vendor/WebRTC",
 				);
-				MARKETING_VERSION = "1.13.0-rc.1";
+				MARKETING_VERSION = "1.13.0-rc";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lc++",
@@ -525,7 +525,7 @@
 					"$(SRCROOT)/../Vendor/TeamTalk",
 					"$(SRCROOT)/../Vendor/WebRTC",
 				);
-				MARKETING_VERSION = "1.13.0-rc.1";
+				MARKETING_VERSION = "1.13.0-rc";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lc++",

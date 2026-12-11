@@ -1,4 +1,4 @@
-## v1.13.0-rc.1 (build 65) — 2026-12-11
+## v1.13.0-rc (build 65) — 2026-12-11
 
 Press Command-Shift-T on macOS 14 or later to toggle head tracking for voices. VoiceOver reports the setting and tracking status. File announcements no longer credit the uploader for a deletion. Your own successful deletions get a separate confirmation. Shared or unverifiable upload accounts are reported without guessing a nickname.
 

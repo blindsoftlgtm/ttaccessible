@@ -1,4 +1,4 @@
-## v1.13.0-rc.1 (build 65) — 11/12/2026
+## v1.13.0-rc (build 65) — 11/12/2026
 
 Commande + Maj + T active ou désactive le suivi de la tête sous macOS 14 ou ultérieur. VoiceOver annonce son état. Les suppressions ne sont plus attribuées à la personne qui a envoyé le fichier. Vos suppressions sont confirmées séparément. Pour les comptes partagés ou incertains, seul le compte est annoncé.
 
