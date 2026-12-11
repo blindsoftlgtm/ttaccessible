@@ -1,8 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <title>Alfie’s ttaccessible updates</title>
         <link>https://github.com/blindsoftlgtm/ttaccessible/releases</link>
         <description>Signed updates for the blindsoftlgtm fork.</description>
+        <item>
+            <title>1.13.0-rc</title>
+            <pubDate>Fri, 11 Dec 2026 23:07:22 +0000</pubDate>
+            <link>https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v1.13.0-rc</link>
+            <sparkle:channel>beta</sparkle:channel>
+            <sparkle:version>65</sparkle:version>
+            <sparkle:shortVersionString>1.13.0-rc</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h2>TTAccessible 1.13.0 RC</h2>
+<p>Command–Shift–T toggles head tracking for voices on macOS 14 or later. VoiceOver announces the setting and status.</p>
+<p>File removals no longer name the uploader. Successful local deletions get a separate confirmation. Ambiguous uploads show the account instead of a guessed nickname.</p>
+<p>This app is ad hoc signed and has not been notarised by Apple.</p>
+]]></description>
+            <enclosure url="https://github.com/blindsoftlgtm/ttaccessible/releases/download/v1.13.0-rc/ttaccessible-1.13.0-rc-65.zip" length="70241502" type="application/octet-stream" sparkle:edSignature="gj0waKsLUeWxgsyU9IkHO5NCwvXliVMa3ELLrNGDiVpCkfBYExS0DIWbIzwCk6wFBak52d7O4G8Lgnl9EiVSCw=="/>
+        </item>
     </channel>
 </rss>
