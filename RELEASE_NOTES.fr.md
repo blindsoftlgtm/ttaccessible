@@ -1,3 +1,7 @@
+## v1.13.0-beta.7 (build 63) — 11/12/2026
+
+Dans Réglages → Audio, activez **Utiliser le réseau de microphones intégré** pour sélectionner le signal que macOS produit à partir des trois microphones du MacBook Pro M5. Désactivez cette option pour retrouver votre entrée précédente, même après un redémarrage. Si le système utilise déjà ces microphones, le son peut rester identique.
+
 ## v1.13.0-beta.6 (build 62) — 18/10/2026
 
 Une seule correction, pour les transferts de fichiers.

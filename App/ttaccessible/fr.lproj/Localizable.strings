@@ -444,6 +444,8 @@
 "connectedServer.reconnecting.attempt" = "Tentative de reconnexion au serveur…";
 "preferences.audio.title" = "Audio";
 "preferences.audio.outputDevice" = "Périphérique de sortie";
+"preferences.audio.array" = "Utiliser le réseau de microphones intégré";
+"preferences.audio.arrayHint" = "macOS combine les microphones intégrés en une seule entrée. Désactivez cette option pour rétablir votre entrée précédente ou celle du système.";
 "preferences.audio.inputDevice" = "Périphérique d'entrée";
 "preferences.audio.outputChannels" = "Canaux de sortie";
 "preferences.audio.outputChannels.auto" = "Auto (sorties 1 et 2)";

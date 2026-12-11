@@ -193,7 +193,7 @@ final class AppPreferencesStore: ObservableObject {
     }
 
     func updatePreferredInputDevice(_ preference: AudioDevicePreference) {
-        mutate { $0.preferredInputDevice = preference }
+        mutate { $0.selectInput(preference) }
     }
 
     func updatePreferredOutputDevice(_ preference: AudioDevicePreference) {
@@ -1051,6 +1051,31 @@ final class AudioPreferencesStore: ObservableObject {
             forPickerID: outputID, saved: state.preferredOutputDevice, devices: state.catalog.outputDevices
         )
 
+        applyDevices(inputPreference, outputPreference)
+    }
+
+    var arraySelected: Bool {
+        state.preferredInputDevice.persistentID == AudioDevicePreference.arrayUID
+    }
+
+    var arrayDevice: AudioDeviceOption? {
+        state.catalog.inputDevices.first { $0.persistentID == AudioDevicePreference.arrayUID }
+    }
+
+    func setArraySelected(_ enabled: Bool) {
+        guard enabled != arraySelected else { return }
+        let input: AudioDevicePreference
+        if enabled {
+            guard let device = arrayDevice else { return }
+            input = AudioDevicePreference(persistentID: device.persistentID, displayName: device.displayName)
+        } else {
+            // Keep even a disconnected choice. Never silently substitute another mic.
+            input = rootStore.preferences.inputBeforeArray ?? .systemDefault
+        }
+        applyDevices(input, state.preferredOutputDevice)
+    }
+
+    private func applyDevices(_ inputPreference: AudioDevicePreference, _ outputPreference: AudioDevicePreference) {
         guard inputPreference != state.preferredInputDevice || outputPreference != state.preferredOutputDevice else {
             return
         }

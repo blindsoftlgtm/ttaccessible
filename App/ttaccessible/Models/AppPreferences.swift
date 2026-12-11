@@ -164,6 +164,7 @@ struct AppPreferences: Codable, Equatable {
         case lastRecordingWasActive
         case lastActiveRecordingMode
         case autoRestartRecording
+        case inputBeforeArray
         case preferredInputDevice
         case preferredOutputDevice
         case advancedInputAudioProfiles
@@ -280,7 +281,19 @@ struct AppPreferences: Codable, Equatable {
     var macOSTTSVoiceIdentifier: String?
     var macOSTTSSpeechRate: Double
     var macOSTTSVolume: Double
+    var inputBeforeArray: AudioDevicePreference?
     var preferredInputDevice: AudioDevicePreference
+
+    mutating func selectInput(_ device: AudioDevicePreference) {
+        guard device != preferredInputDevice else { return }
+        if device.persistentID != AudioDevicePreference.arrayUID {
+            inputBeforeArray = nil
+        } else if preferredInputDevice.persistentID != device.persistentID {
+            inputBeforeArray = preferredInputDevice
+        }
+        preferredInputDevice = device
+    }
+
     var preferredOutputDevice: AudioDevicePreference
     var advancedInputAudioProfiles: AdvancedInputAudioProfiles
     /// Which physical output channels carry the mix, per output-device UID —
@@ -583,6 +596,7 @@ struct AppPreferences: Codable, Equatable {
         lastRecordingWasActive = try container.decodeIfPresent(Bool.self, forKey: .lastRecordingWasActive) ?? false
         lastActiveRecordingMode = try container.decodeIfPresent(Int.self, forKey: .lastActiveRecordingMode) ?? 0
         autoRestartRecording = try container.decodeIfPresent(Bool.self, forKey: .autoRestartRecording) ?? false
+        inputBeforeArray = try container.decodeIfPresent(AudioDevicePreference.self, forKey: .inputBeforeArray)
         preferredInputDevice = try container.decodeIfPresent(AudioDevicePreference.self, forKey: .preferredInputDevice) ?? .systemDefault
         preferredOutputDevice = try container.decodeIfPresent(AudioDevicePreference.self, forKey: .preferredOutputDevice) ?? .systemDefault
         if let profiles = try container.decodeIfPresent(AdvancedInputAudioProfiles.self, forKey: .advancedInputAudioProfiles) {
@@ -689,6 +703,7 @@ struct AppPreferences: Codable, Equatable {
         try container.encode(lastRecordingWasActive, forKey: .lastRecordingWasActive)
         try container.encode(lastActiveRecordingMode, forKey: .lastActiveRecordingMode)
         try container.encode(autoRestartRecording, forKey: .autoRestartRecording)
+        try container.encodeIfPresent(inputBeforeArray, forKey: .inputBeforeArray)
         try container.encode(preferredInputDevice, forKey: .preferredInputDevice)
         try container.encode(preferredOutputDevice, forKey: .preferredOutputDevice)
         try container.encode(advancedInputAudioProfiles, forKey: .advancedInputAudioProfiles)

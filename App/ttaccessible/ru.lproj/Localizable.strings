@@ -444,6 +444,8 @@
 "connectedServer.reconnecting.attempt" = "Попытка переподключиться к серверу…";
 "preferences.audio.title" = "Звук";
 "preferences.audio.outputDevice" = "Устройство вывода";
+"preferences.audio.array" = "Использовать встроенный массив микрофонов";
+"preferences.audio.arrayHint" = "macOS объединяет встроенные микрофоны в один вход. Отключите этот параметр, чтобы вернуть предыдущий вход или системный вход по умолчанию.";
 "preferences.audio.inputDevice" = "Устройство ввода";
 "preferences.audio.outputChannels" = "Каналы вывода";
 "preferences.audio.outputChannels.auto" = "Авто (выходы 1 и 2)";

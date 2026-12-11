@@ -444,6 +444,8 @@
 "connectedServer.reconnecting.attempt" = "Attempting to reconnect to the server…";
 "preferences.audio.title" = "Audio";
 "preferences.audio.outputDevice" = "Output device";
+"preferences.audio.array" = "Use built-in microphone array";
+"preferences.audio.arrayHint" = "macOS combines the built-in microphones into one input. Turn off to restore your previous input or the system default.";
 "preferences.audio.inputDevice" = "Input device";
 "preferences.audio.outputChannels" = "Output channels";
 "preferences.audio.outputChannels.auto" = "Auto (outputs 1 and 2)";

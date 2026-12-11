@@ -444,6 +444,8 @@
 "connectedServer.reconnecting.attempt" = "Sunucuya yeniden bağlanmaya çalışılıyor…";
 "preferences.audio.title" = "Ses";
 "preferences.audio.outputDevice" = "Çıkış aygıtı";
+"preferences.audio.array" = "Yerleşik mikrofon dizisini kullan";
+"preferences.audio.arrayHint" = "macOS yerleşik mikrofonları tek bir girişte birleştirir. Önceki girişe veya sistemin saptanmış girişine dönmek için kapatın.";
 "preferences.audio.inputDevice" = "Giriş aygıtı";
 "preferences.audio.systemDefault" = "Sistem varsayılanı";
 "preferences.audio.noOutput" = "Çıkış aygıtı yok";

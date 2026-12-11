@@ -81,6 +81,17 @@ struct PreferencesAudioView: View {
                     }
                 }
 
+                if store.arrayDevice != nil || store.arraySelected {
+                    Toggle(isOn: Binding(get: { store.arraySelected }, set: { store.setArraySelected($0) })) {
+                        Text(L10n.text("preferences.audio.array"))
+                    }
+                    .accessibilityHint(L10n.text("preferences.audio.arrayHint"))
+                    Text(L10n.text("preferences.audio.arrayHint"))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
                 // Same rule as the output side: shown only when the device has
                 // more inputs than a single stereo pair to choose between.
                 if store.offersInputChannelSelection {

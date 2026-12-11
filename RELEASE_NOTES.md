@@ -1,3 +1,7 @@
+## v1.13.0-beta.7 (build 63) — 2026-12-11
+
+In Settings → Audio, turn on **Use built-in microphone array** to select the single input macOS supplies from the three microphones on an M5 MacBook Pro. Turn it off to restore your previous input, even after restarting. If the system default already uses the built-in microphones, you may hear no difference.
+
 ## v1.13.0-beta.6 (build 62) — 2026-10-18
 
 One fix, for file transfers.

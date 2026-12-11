@@ -18,6 +18,8 @@ nonisolated struct AudioDevicePreference: Codable, Equatable {
     var persistentID: String?
     var displayName: String?
 
+    // Core Audio exposes the MacBook array as one logical input.
+    static let arrayUID = "BuiltInMicrophoneDevice"
     static let systemDefault = AudioDevicePreference(persistentID: nil, displayName: nil)
     static let noOutput = AudioDevicePreference(persistentID: noOutputSentinelID, displayName: nil)
 
