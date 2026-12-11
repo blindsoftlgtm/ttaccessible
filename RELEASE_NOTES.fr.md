@@ -1,3 +1,7 @@
+## v1.13.0-beta.8 (build 64) — 11/12/2026
+
+Sous macOS 14 ou version ultérieure, sélectionnez un casque stéréo Bluetooth et activez **Suivi de la tête pour les voix** dans les préférences audio. Connectez-vous, autorisez le mouvement, regardez devant vous et choisissez **Recentrer les voix**. Le mixage habituel reprend si le suivi s’arrête. Les mises à jour signées proviennent de blindsoftlgtm/ttaccessible.
+
 ## v1.13.0-beta.7 (build 63) — 11/12/2026
 
 Dans Réglages → Audio, activez **Utiliser le réseau de microphones intégré** pour sélectionner le signal que macOS produit à partir des trois microphones du MacBook Pro M5. Désactivez cette option pour retrouver votre entrée précédente, même après un redémarrage. Si le système utilise déjà ces microphones, le son peut rester identique.

@@ -1338,3 +1338,10 @@
 "server.error.audioPreprocessorInitFailed" = "Le traitement audio n'a pas pu démarrer.";
 "server.error.messageQueueOverflow" = "Trop d'événements à la fois. Certains ont pu être perdus.";
 "server.error.soundEffectFailure" = "Un effet audio n'a pas pu être appliqué au périphérique audio.";
+
+"preferences.audio.tracking" = "Suivi de la tête pour les voix";
+"preferences.audio.tracking.idle" = "Connectez-vous à un serveur avec un casque stéréo Bluetooth en sortie.";
+"preferences.audio.tracking.waiting" = "En attente de mouvement. Portez vos AirPods compatibles et regardez droit devant vous.";
+"preferences.audio.tracking.active" = "Suivi actif. Regardez devant vous pour recentrer les voix.";
+"preferences.audio.tracking.denied" = "Autorisez le mouvement dans Confidentialité et sécurité.";
+"preferences.audio.tracking.centre" = "Recentrer les voix";

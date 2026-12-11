@@ -162,8 +162,8 @@ if [[ $NOTARIZE -eq 1 ]]; then
         cp "$DOCS_DIR/${ZIP_BASENAME}.fr.html" "$APPCAST_STAGING/${ZIP_BASENAME}.fr.html"
     fi
     # Preserve existing entries by copying current appcast into staging
-    if [[ -f "$DOCS_DIR/appcast.xml" ]]; then
-        cp "$DOCS_DIR/appcast.xml" "$APPCAST_STAGING/appcast.xml"
+    if [[ -f "$DOCS_DIR/fork-appcast.xml" ]]; then
+        cp "$DOCS_DIR/fork-appcast.xml" "$APPCAST_STAGING/appcast.xml"
     fi
 
     # Tag only the freshly-generated item with the beta channel. Existing
@@ -177,18 +177,20 @@ if [[ $NOTARIZE -eq 1 ]]; then
     "$SPARKLE_BIN/generate_appcast" \
         "$APPCAST_STAGING" \
         "${CHANNEL_ARGS[@]}" \
-        --download-url-prefix "https://github.com/math65/ttaccessible/releases/download/v${VERSION}/" \
-        --link "https://github.com/math65/ttaccessible/releases/tag/v${VERSION}" \
-        -o "$DOCS_DIR/appcast.xml"
+        --account Alfie \
+        --release-notes-url-prefix "https://raw.githubusercontent.com/blindsoftlgtm/ttaccessible/main/docs/" \
+        --download-url-prefix "https://github.com/blindsoftlgtm/ttaccessible/releases/download/v${VERSION}/" \
+        --link "https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v${VERSION}" \
+        -o "$DOCS_DIR/fork-appcast.xml"
 
     # generate_appcast emits the unsuffixed (English) <sparkle:releaseNotesLink>
     # WITHOUT an xml:lang. When a localized (fr) sibling is present Sparkle warns
     # "one of them does not have xml:lang specified". Tag the untagged English
     # links explicitly as xml:lang="en" to silence it.
-    sed -i '' 's#<sparkle:releaseNotesLink>#<sparkle:releaseNotesLink xml:lang="en">#g' "$DOCS_DIR/appcast.xml"
+    sed -i '' 's#<sparkle:releaseNotesLink>#<sparkle:releaseNotesLink xml:lang="en">#g' "$DOCS_DIR/fork-appcast.xml"
 
     rm -rf "$APPCAST_STAGING"
-    echo "✓ docs/appcast.xml généré"
+    echo "✓ docs/fork-appcast.xml généré"
 fi
 
 echo ""
@@ -217,6 +219,7 @@ if [[ $RELEASE -eq 1 ]]; then
         PRERELEASE_ARGS+=(--prerelease)
     fi
 
+    export GH_REPO=blindsoftlgtm/ttaccessible
     if gh release view "$TAG" &> /dev/null; then
         echo "⚠ Release $TAG existe déjà. Mise à jour de l'asset..."
         gh release upload "$TAG" "$ZIP_PATH" --clobber
@@ -226,7 +229,7 @@ if [[ $RELEASE -eq 1 ]]; then
             --title "$TITLE" \
             --notes-file "$NOTES_FILE" \
             "${PRERELEASE_ARGS[@]}"
-        echo "✓ Release publiée : https://github.com/math65/ttaccessible/releases/tag/$TAG"
+        echo "✓ Release publiée : https://github.com/blindsoftlgtm/ttaccessible/releases/tag/$TAG"
     fi
 
     echo "✓ Asset uploadé : $ZIP_NAME"
@@ -236,7 +239,7 @@ if [[ $RELEASE -eq 1 ]]; then
     if [[ "$CURRENT_BRANCH" == "main" ]]; then
         # Catch both tracked-with-changes and untracked-but-new files under docs/
         if [[ -n "$(git status --porcelain -- docs/)" ]]; then
-            git add docs/appcast.xml "docs/${ZIP_BASENAME}.html" "docs/${ZIP_BASENAME}.fr.html" 2>/dev/null
+            git add docs/fork-appcast.xml "docs/${ZIP_BASENAME}.html" "docs/${ZIP_BASENAME}.fr.html" 2>/dev/null
             git commit -m "Update appcast and release notes for v${VERSION}"
             git push origin main
             echo "✓ Appcast + release notes pushés sur main"

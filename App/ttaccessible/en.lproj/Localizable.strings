@@ -1340,3 +1340,10 @@
 "server.error.audioPreprocessorInitFailed" = "The audio processing couldn't start.";
 "server.error.messageQueueOverflow" = "Too many events at once. Some may have been lost.";
 "server.error.soundEffectFailure" = "An audio effect couldn't be applied to the sound device.";
+
+"preferences.audio.tracking" = "Head tracking for voices";
+"preferences.audio.tracking.idle" = "Connect to a server with Bluetooth stereo headphones selected for output.";
+"preferences.audio.tracking.waiting" = "Waiting for headphone motion. Wear compatible AirPods and look straight ahead.";
+"preferences.audio.tracking.active" = "Tracking head turns. Face forward to recentre voices.";
+"preferences.audio.tracking.denied" = "Allow Motion & Fitness in Privacy & Security to track head turns.";
+"preferences.audio.tracking.centre" = "Recentre voices";

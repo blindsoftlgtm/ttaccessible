@@ -51,7 +51,7 @@ struct OutputUserMixSettings: Equatable {
 /// per-user mix (see `outputMediaSourceKey`), so a single bus gain can duck EVERY
 /// media stream — remote streamers, bots, and our own monitored stream — without
 /// touching a single voice, and without disturbing the per-user volumes the SDK holds.
-enum OutputMixBus {
+nonisolated enum OutputMixBus {
     case voice
     case media
 }
@@ -162,6 +162,22 @@ private final class PerUserMixSource {
     var bus: OutputMixBus = .voice
     private let primeFrames: Int
     private let maxFrames: Int
+    var seat: Double?
+    private var spatial: VoicePosition?
+
+    func mixTracked(_ acc: UnsafeMutablePointer<Int32>, frames: Int, rate: Double, side: Float) {
+        if spatial == nil { spatial = VoicePosition(rate: rate) }
+        let count = min(frames, availableFrames)
+        for frame in 0..<count {
+            let first = Float(buffer[head])
+            let mono = channels == 1 ? first : (first + Float(buffer[head + 1])) * 0.5
+            let (left, right) = spatial!.render(mono * settings.volume, side: side)
+            acc[frame * 2] += Int32(left)
+            acc[frame * 2 + 1] += Int32(right)
+            head += channels
+        }
+    }
+
     private var isPrimed = false
     /// Largest single block (in frames) this source has received. The channel
     /// codec's tx interval sets the block size (20–120+ ms), and the buffer's
@@ -223,10 +239,11 @@ private final class PerUserMixSource {
     /// mixing, and re-primes after an underrun — so poll/delivery jitter doesn't
     /// produce per-frame silence gaps. Returns whether to mix this tick.
     func prepareForMix() -> Bool {
-        if settings.muted { return false }
+        if settings.muted { spatial = nil; return false }
         if isPrimed {
             if availableFrames == 0 {
                 isPrimed = false
+                spatial = nil
                 statUnderruns += 1
                 return false
             }
@@ -241,6 +258,7 @@ private final class PerUserMixSource {
     /// (`ttac_mix_add`) so it stays real-time-fast even in unoptimized builds.
     /// Returns the number of frames consumed (short when the source runs dry).
     func mixInto(_ acc: UnsafeMutablePointer<Int32>, frames: Int, leftGain: Float, rightGain: Float, collapseToMono: Bool) -> Int {
+        spatial = nil
         let n = min(frames, availableFrames)
         guard n > 0 else { return 0 }
         buffer.withUnsafeBufferPointer { buf in
@@ -342,6 +360,19 @@ final class OutputAudioRenderEngine {
     private var mixTimer: DispatchSourceTimer?
     private let pumpIntervalMS = 5
     /// Pump ticks since the last per-source diagnostics report (engineQueue only).
+    private let trackingID = UUID()
+    private var pose: HeadPose?
+    private static let seats: [Double] = [0, -40, 40, -70, 70, -20, 20, -55, 55].map { $0 * .pi / 180 }
+
+    private func setTrackingRoute(_ next: HeadPose?) {
+        guard next != nil || pose != nil else { return }
+        pose = next
+        if #available(macOS 14, *) {
+            let id = trackingID
+            DispatchQueue.main.async { HeadTracking.shared.route(id, pose: next) }
+        }
+    }
+
     private var ticksSinceMixReport = 0
     /// ~5 s at the 5 ms pump interval.
     private let mixReportEveryTicks = 1000
@@ -518,6 +549,9 @@ final class OutputAudioRenderEngine {
         }
 
         AudioLogger.log("OutputAudioRenderEngine: started device rate=%.0f ch=%d targetFill=%d frames", devRate, devChannels, targetFrames)
+        if #available(macOS 14, *), devChannels >= 2, HeadPose.supportsRoute(deviceID) {
+            setTrackingRoute(HeadPose())
+        }
         startMixTimer()
     }
 
@@ -551,6 +585,7 @@ final class OutputAudioRenderEngine {
     }
 
     private func stopImpl() {
+        setTrackingRoute(nil)
         stopMixTimer()
         guard let au = auhal else { return }
         AudioOutputUnitStop(au)
@@ -735,6 +770,12 @@ final class OutputAudioRenderEngine {
                     maxFrames: maxF,
                     settings: self.defaultUserSettings[userID] ?? OutputUserMixSettings()
                 )
+                if case .network = profile, bus == .voice, userID > 0 {
+                    let taken = Set(self.userSources.values.compactMap(\.seat))
+                    source.seat = self.userSources[userID]?.seat
+                        ?? Self.seats.first { !taken.contains($0) }
+                        ?? Self.seats[Int(userID) % Self.seats.count]
+                }
                 self.userSources[userID] = source
             }
             source.bus = bus
@@ -776,11 +817,17 @@ final class OutputAudioRenderEngine {
         // Only mix sources that are primed (have buffered past their jitter target);
         // this gate also drops a source mid-tick once it underruns. The per-sample
         // summing/clamping runs in the C hot loops so it holds up in -Onone builds.
+        let yaw = pose?.yaw()
         let active = userSources.values.filter { $0.prepareForMix() }
         accScratch.withUnsafeMutableBufferPointer { accBuf in
             guard let acc = accBuf.baseAddress else { return }
             ttac_mix_clear(acc, Int32(needed))
             for src in active {
+                if let yaw, src.bus == .voice, let seat = src.seat {
+                    let side = VoicePosition.lateral(seat: seat, pan: src.settings.pan, yaw: yaw)
+                    src.mixTracked(acc, frames: produce, rate: deviceSampleRate, side: side)
+                    continue
+                }
                 let busGain = src.bus == .media ? mediaBusGain : 1
                 let (lg, rg) = Self.panGains(volume: src.settings.volume * busGain, pan: src.settings.pan)
                 // A stereo sender panned off center is downmixed to mono first, so

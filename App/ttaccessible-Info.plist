@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSMotionUsageDescription</key>
+	<string>Use headphone motion to keep TeamTalk voices in place as you turn your head.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
@@ -69,9 +71,9 @@
 	<key>SUEnableInstallerLauncherService</key>
 	<true/>
 	<key>SUFeedURL</key>
-	<string>https://math65.github.io/ttaccessible/appcast.xml</string>
+	<string>https://raw.githubusercontent.com/blindsoftlgtm/ttaccessible/main/docs/fork-appcast.xml</string>
 	<key>SUPublicEDKey</key>
-	<string>DSDUNhrNE0tBI9oT++xFgxQW4Hs6/8SyiNNDTXfj/to=</string>
+	<string>Luzcykx0tnETuGStMulRptttEiFRUGfSNUnlZtelGuw=</string>
 	<key>SUScheduledCheckInterval</key>
 	<integer>86400</integer>
 	<key>UTExportedTypeDeclarations</key>

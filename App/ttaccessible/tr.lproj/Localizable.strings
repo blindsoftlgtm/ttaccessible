@@ -1340,3 +1340,10 @@
 "server.error.audioPreprocessorInitFailed" = "Ses işleme başlatılamadı.";
 "server.error.messageQueueOverflow" = "Aynı anda çok fazla olay oldu. Bazıları kaybolmuş olabilir.";
 "server.error.soundEffectFailure" = "Ses aygıtına bir ses efekti uygulanamadı.";
+
+"preferences.audio.tracking" = "Sesler için baş takibi";
+"preferences.audio.tracking.idle" = "Bluetooth stereo kulaklığı çıkış olarak seçip sunucuya bağlanın.";
+"preferences.audio.tracking.waiting" = "Hareket bekleniyor. Uyumlu AirPods kulaklığınızı takıp karşıya bakın.";
+"preferences.audio.tracking.active" = "Baş takibi etkin. Sesleri ortalamak için karşıya bakın.";
+"preferences.audio.tracking.denied" = "Gizlilik ve Güvenlik ayarlarında hareket erişimine izin verin.";
+"preferences.audio.tracking.centre" = "Sesleri ortala";

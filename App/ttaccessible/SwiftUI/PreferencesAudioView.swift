@@ -81,6 +81,8 @@ struct PreferencesAudioView: View {
                     }
                 }
 
+                if #available(macOS 14, *) { HeadTrackingControls() }
+
                 if store.arrayDevice != nil || store.arraySelected {
                     Toggle(isOn: Binding(get: { store.arraySelected }, set: { store.setArraySelected($0) })) {
                         Text(L10n.text("preferences.audio.array"))

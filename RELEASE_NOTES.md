@@ -1,3 +1,7 @@
+## v1.13.0-beta.8 (build 64) — 2026-12-11
+
+On macOS 14 or later, select stereo Bluetooth headphones in Audio preferences and enable **Head tracking for voices**. Connect to a server, allow motion access, face forward and choose **Recentre voices**. Incoming voices use horizontal timing and level cues. Manual pan sets the speaker angle. Media and microphone monitoring stay unchanged. Playback returns to the ordinary mix if motion stops. This fork checks for signed updates from blindsoftlgtm/ttaccessible.
+
 ## v1.13.0-beta.7 (build 63) — 2026-12-11
 
 In Settings → Audio, turn on **Use built-in microphone array** to select the single input macOS supplies from the three microphones on an M5 MacBook Pro. Turn it off to restore your previous input, even after restarting. If the system default already uses the built-in microphones, you may hear no difference.

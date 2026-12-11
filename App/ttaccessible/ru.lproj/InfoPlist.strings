@@ -3,3 +3,5 @@
 "NSAppleEventsUsageDescription" = "tt-Accessible может по вашему желанию управлять VoiceOver, чтобы читать входящие сообщения, когда приложение работает в фоновом режиме.";
 "NSAudioCaptureUsageDescription" = "tt-Accessible может захватывать звук других приложений, чтобы транслировать его в каналы TeamTalk.";
 "NSScreenCaptureUsageDescription" = "tt-Accessible может захватывать звук выбранных приложений, чтобы транслировать его в каналы TeamTalk.";
+
+"NSMotionUsageDescription" = "Приложение использует движение наушников, чтобы голоса оставались на месте при повороте головы.";

@@ -3,3 +3,5 @@
 "NSAppleEventsUsageDescription" = "tt-Accessible, siz isterseniz, uygulama arka plandayken gelen mesajları okumak için VoiceOver'ı denetleyebilir.";
 "NSAudioCaptureUsageDescription" = "tt-Accessible, TeamTalk kanallarına aktarmak için diğer uygulamaların sesini yakalayabilir.";
 "NSScreenCaptureUsageDescription" = "tt-Accessible, TeamTalk kanallarına aktarmak için belirli uygulamaların sesini yakalayabilir.";
+
+"NSMotionUsageDescription" = "Başınızı çevirdiğinizde seslerin yerinde kalması için kulaklık hareketi kullanılır.";
