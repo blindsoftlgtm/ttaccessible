@@ -1,3 +1,55 @@
+## TTAccessible 1.13.0 (build 66) — 11 December 2026
+
+This stable release of the blindsoftlgtm fork brings together the changes since 1.12.0. It runs on Apple silicon and Intel Macs with macOS 12 or later. Head tracking requires macOS 14 or later and compatible headphones.
+
+### Microphone access and monitoring
+
+- TTAccessible checks the current macOS microphone decision. If you have already granted this copy access, the app continues without requesting it again. If access is denied or restricted, it respects that decision.
+- While the permission dialog is open, repeated presses of the microphone shortcut no longer queue extra toggles. Concurrent requests share a single prompt. The app checks the system decision again after you respond.
+- **Permission after an update:** macOS identifies the app by its code signature. This build is ad hoc signed and has not been notarised by Apple. macOS may ask again after replacing the app. If access is denied, review TTAccessible under System Settings → Privacy & Security → Microphone.
+- **Use built-in microphone array** in Audio preferences selects the Mac’s built-in input. Turn it off to return to your previous microphone, even after restarting. If that device is unplugged, the selection stays visible. The M5 MacBook Pro presents one combined mono signal, so this setting cannot produce independent stereo channels.
+- A microphone waiting for a disconnected device no longer turns itself back on after you cancel that choice. Reconnecting an audio device restores its saved routing. Changing output alone avoids restarting the microphone.
+
+### Head tracking and the mixer
+
+- Select compatible Bluetooth stereo headphones such as AirPods Max, connect to a server, then press **Command–Shift–T** or enable **Head tracking for voices** in Audio preferences. VoiceOver announces the setting and status. Allow motion access if asked.
+- Face forward and choose **Recentre voices** to set your listening direction. Incoming speakers get positions across a horizontal arc. Turning your head changes the delay and level at each ear. A manual pan setting overrides the automatic position.
+- Head tracking affects incoming voices only. Media playback and your local microphone monitor keep their ordinary mix. If motion stops, voices return to ordinary stereo. This is a custom horizontal effect with no height tracking.
+- **Command–5** opens the channel mixer. Arrow-key changes stop when you release the key. Double presses announce the final result, and an empty channel tells you nobody else is there. Guest volume and pan can be recalled by nickname.
+- On multichannel devices, choose a stereo output pair or a single mono output. The mixer crossfades when switching channels. Choose a mono input, stereo pair or mono mix for capture. The app remembers routing per device.
+- Sound effects follow system output changes. Echo cancellation adapts its reference signal when the microphone and playback channel counts differ.
+
+### Streaming
+
+- **Option–Command–A** opens a searchable list of apps and devices or stops a running stream. Combine multiple sources, expand a device to choose its inputs and find successful selections under Recently Used. Checked sources remain visible, and VoiceOver announces their state.
+- **Option–Command–U** accepts supported web pages as well as direct media URLs. The app includes Python and yt-dlp to resolve pages and can update the extractor separately. Availability depends on the site.
+- **Option–Command–S** selects a media file. **Option–Command–M** pauses or resumes files and mutes or unmutes live sources. Live sources use higher-quality local encoding, and the combined mix reduces peaks to limit clipping.
+- App capture can follow newly started audio processes. The app waits for audio before updating a tap, distinguishes capture failures from missing devices and preserves saved combinations whose identifiers contain a plus sign.
+
+### Files and announcements
+
+- Uploads and downloads allow macOS to adjust network buffers. This removes a fixed limit that slowed large transfers, particularly on distant servers. Actual speeds still depend on both connections.
+- Upload announcements use the nickname when a complete server roster shows a single matching login. With a shared login or partial roster, you hear the account. With no account, you hear the filename.
+- Removal events announce the filename. TeamTalk supplies the original uploader’s account but does not identify the person who deleted the file. When your own deletion succeeds, you receive a separate confirmation.
+
+### Channels, speaking turns and administration
+
+- **User → Transmit Control** lets authorised operators manage voice, channel messages, video, desktop sharing and media streaming. In classroom channels you can grant rights to individuals or the whole channel. The app confirms each change.
+- Push-to-talk and streaming check transmit rights. In single-speaker channels, you can take repeated turns. Sounds and announcements tell you your queue position and when your turn begins or ends.
+- Channel settings include classroom, operator-only listening, hidden channels, operator passwords, speaking delays and voice and media time limits. Editing preserves the existing codec. Codec controls explain why they are unavailable while people are in the channel.
+- You can sort channels by creation order. Login honours the account’s initial channel, including hidden channels.
+- Editing an account preserves settings outside the form. Failed administration commands report server errors. Accounts with no login history display “Never”. Subscription changes send only differences from the server.
+
+### Accessibility, languages and updates
+
+- VoiceOver reads channel rows and topics once, identifies sheet headings and reads the message being typed. Tab visits each master level once. Levels use localised percentages, and microphone changes announce immediately.
+- The microphone shortcut works alongside shortcut recording. The About command is available on macOS Monterey. Russian joins English, French and Turkish. Permission descriptions and server error text have expanded translations.
+- This fork checks its own signed update feed at launch when automatic checking is enabled. Stable releases are available without selecting **Include beta versions**. The earlier RC is on the beta channel.
+
+### Installation
+
+Use **Check for Updates** in this fork’s beta 8 or RC, or download **ttaccessible-1.13.0-66.zip** from the release assets. The source archives contain the code. Sparkle verifies the update ZIP using the fork’s signing key. macOS may block a manually downloaded app that lacks Apple notarisation.
+
 ## v1.13.0-rc (build 65) — 2026-12-11
 
 Press Command-Shift-T on macOS 14 or later to toggle head tracking for voices. VoiceOver reports the setting and tracking status. File announcements no longer credit the uploader for a deletion. Your own successful deletions get a separate confirmation. Shared or unverifiable upload accounts are reported without guessing a nickname.

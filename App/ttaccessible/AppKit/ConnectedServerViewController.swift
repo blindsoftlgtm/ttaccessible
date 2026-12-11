@@ -1668,6 +1668,18 @@ final class ConnectedServerViewController: NSViewController {
         toggleMicrophone(announceStatus: true)
     }
 
+    private var awaitingMicrophonePermission = false
+
+    private func checkMicrophonePermission(_ completion: @escaping (Bool) -> Void) {
+        // Repeated shortcut presses during the same prompt must not toggle twice.
+        guard !awaitingMicrophonePermission else { return }
+        awaitingMicrophonePermission = true
+        connectionController.requestMicrophoneAccess { [weak self] granted in
+            self?.awaitingMicrophonePermission = false
+            completion(granted)
+        }
+    }
+
     func toggleMicrophone(announceStatus: Bool) {
         // Turning the mic ON where the server will discard our voice is worse than
         // refusing: the app would announce an open mic, play the confirmation sound,
@@ -1687,7 +1699,7 @@ final class ConnectedServerViewController: NSViewController {
             // authorized (any armed state) this returns immediately, and the
             // authoritative open/closed result comes back from the toggle
             // itself rather than a possibly-stale main-thread snapshot.
-            connectionController.requestMicrophoneAccess { [weak self] granted in
+            checkMicrophonePermission { [weak self] granted in
                 guard let self else { return }
                 guard granted else {
                     self.presentActionError(L10n.text("connectedServer.audio.error.microphonePermissionDenied"))
@@ -1728,7 +1740,7 @@ final class ConnectedServerViewController: NSViewController {
             return
         }
 
-        connectionController.requestMicrophoneAccess { [weak self] granted in
+        checkMicrophonePermission { [weak self] granted in
             guard let self else {
                 return
             }

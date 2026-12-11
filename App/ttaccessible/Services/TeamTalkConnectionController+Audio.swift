@@ -677,21 +677,9 @@ extension TeamTalkConnectionController {
         }
     }
 
+    @MainActor
     func requestMicrophoneAccess(completion: @escaping (Bool) -> Void) {
-        switch AVCaptureDevice.authorizationStatus(for: .audio) {
-        case .authorized:
-            completion(true)
-        case .notDetermined:
-            AVCaptureDevice.requestAccess(for: .audio) { granted in
-                DispatchQueue.main.async {
-                    completion(granted)
-                }
-            }
-        case .denied, .restricted:
-            completion(false)
-        @unknown default:
-            completion(false)
-        }
+        MicrophonePermission.shared.check(completion: completion)
     }
 
     func activateVoiceTransmission(completion: @escaping (Result<Void, Error>) -> Void) {

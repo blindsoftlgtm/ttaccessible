@@ -1,3 +1,30 @@
+## TTAccessible 1.13.0 (version 66) — 11 décembre 2026
+
+Cette version stable du dépôt blindsoftlgtm fonctionne sur Mac Intel et Apple silicon à partir de macOS 12.
+
+### Microphone et périphériques
+- TTAccessible vérifie la décision de macOS avant de demander le micro. Les demandes simultanées partagent une seule boîte de dialogue. Répéter le raccourci pendant cette demande ne bascule plus le micro plusieurs fois. Un refus ou une révocation reste respecté.
+- Cette version possède une signature ad hoc et ne bénéficie pas de la notarisation Apple. macOS peut redemander l’autorisation après une mise à jour. Consultez Réglages Système → Confidentialité et sécurité → Microphone.
+- Activez le réseau de microphones intégré pour sélectionner l’entrée du Mac. Désactivez-le pour rétablir votre choix précédent, même après un redémarrage. Le MacBook Pro M5 fournit un signal mono combiné.
+- Une interface multicanal permet de choisir une paire stéréo ou une sortie mono. Le changement de sortie utilise un fondu. Les choix sont conservés par périphérique, même après débranchement. Les sons suivent la sortie système.
+
+### Suivi de la tête et mixage
+- Sous macOS 14 ou ultérieur, choisissez un casque Bluetooth stéréo compatible, puis utilisez Commande + Maj + T. VoiceOver annonce l’état. Autorisez le mouvement, regardez devant vous et choisissez Recentrer les voix.
+- Les voix reçues sont réparties horizontalement. Le délai et le niveau de chaque oreille suivent les rotations. Le panoramique manuel reste prioritaire. Les médias et votre retour micro ne changent pas. Le mixage habituel revient si les mouvements cessent.
+- Dans le mélangeur, les flèches s’arrêtent dès leur relâchement. Le volume et le panoramique des invités peuvent être retrouvés par pseudonyme.
+
+### Diffusion et fichiers
+- Option + Commande + A ouvre la liste des sources ou arrête la diffusion. Recherchez et combinez applications et entrées, puis retrouvez les sources récemment utilisées. Les crêtes du mixage sont atténuées.
+- Option + Commande + U accepte aussi les pages compatibles avec yt-dlp. Option + Commande + S choisit un fichier. Option + Commande + M suspend un fichier ou coupe temporairement le son des sources en direct.
+- Les transferts adaptent leurs tampons réseau. Pour un envoi, le pseudonyme est annoncé si le compte est identifiable sans ambiguïté dans la liste complète. Sinon, le compte ou le nom du fichier est annoncé.
+- Une suppression ne porte plus le nom de la personne qui a envoyé le fichier. Le serveur ne précise pas qui l’a supprimé. Vos propres suppressions réussies sont confirmées.
+
+### Canaux, accessibilité et mises à jour
+- Les opérateurs peuvent gérer les droits de parole, de messagerie, de vidéo, de partage de bureau et de diffusion. Les tours de parole successifs fonctionnent et la file est annoncée.
+- Les réglages des canaux couvrent les salles de classe, les canaux cachés, les mots de passe opérateur et les durées de transmission. Le codec est conservé. La modification d’un compte préserve ses autres paramètres.
+- VoiceOver lit plus clairement les sujets, titres, niveaux et messages saisis. Le russe rejoint le français, l’anglais et le turc.
+- La mise à jour stable est proposée sans activer les versions bêta. Sparkle vérifie la signature de l’archive du dépôt blindsoftlgtm. Pour une installation manuelle, choisissez ttaccessible-1.13.0-66.zip.
+
 ## v1.13.0-rc (build 65) — 11/12/2026
 
 Commande + Maj + T active ou désactive le suivi de la tête sous macOS 14 ou ultérieur. VoiceOver annonce son état. Les suppressions ne sont plus attribuées à la personne qui a envoyé le fichier. Vos suppressions sont confirmées séparément. Pour les comptes partagés ou incertains, seul le compte est annoncé.

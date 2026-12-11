@@ -7,8 +7,10 @@ CONFIGURATION="Release"
 DERIVED_DATA="/tmp/ttaccessible-build"
 APP_NAME="ttaccessible"
 OUTPUT_DIR="$(dirname "$0")/BuildArtifacts"
-SIGN_IDENTITY="Developer ID Application: Mathieu Martin (633EG76YX5)"
-NOTARY_PROFILE="appstoreconnect-notary"   # App Store Connect API key (notarytool store-credentials)
+# Set this to the same Developer ID Application identity for every public build.
+# The Sparkle key signs downloads, not the identity macOS uses for privacy grants.
+SIGN_IDENTITY="${TTACCESSIBLE_SIGN_IDENTITY:-}"
+NOTARY_PROFILE="${TTACCESSIBLE_NOTARY_PROFILE:-appstoreconnect-notary}"   # App Store Connect API key (notarytool store-credentials)
 ENTITLEMENTS="App/ttaccessible/ttaccessible.entitlements"
 
 NOTARIZE=0
@@ -25,6 +27,15 @@ for arg in "$@"; do
         --beta)     BETA=1 ;;
     esac
 done
+
+if [[ $NOTARIZE -eq 1 ]]; then
+    if [[ "$SIGN_IDENTITY" != "Developer ID Application: "* ]] ||
+       ! security find-identity -v -p codesigning | grep -Fq "\"$SIGN_IDENTITY\""; then
+        echo "Set TTACCESSIBLE_SIGN_IDENTITY to an installed Developer ID Application identity." >&2
+        exit 1
+    fi
+    export GH_REPO=blindsoftlgtm/ttaccessible
+fi
 
 if [[ $BETA -eq 1 ]]; then
     echo "==> Mode BETA : appcast taggé 'beta', release GitHub en prerelease"
