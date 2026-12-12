@@ -109,10 +109,14 @@ The channel still sees you streaming and hears nothing, until you unmute.
 The broadcast volume sets how loud the stream is sent to the channel, independently of the level you
 listen at. At 0%, nothing goes out.
 
-## Stop streaming
+## Add a source or stop streaming
 
-Press Option-Command-A again, or choose Shortcuts > Stop Streaming: while a stream is running,
-Stream Audio from This Mac becomes Stop Streaming, and it stops a file or an address just the same.
+Press Option-Command-A during a stream or choose Shortcuts > Streaming Options.
+
+- Choose **Add Another Source** to mix another app, VoiceOver or an audio input into the live broadcast. Select the new sources only. The existing mix keeps playing and retains its monitoring and mute settings.
+- Adding is unavailable while sharing all audio from this Mac or playing a file or URL. To share the whole Mac instead, stop the current stream and start a new one.
+- Choose **Cancel** to leave your stream unchanged, or **Stop Streaming** to end every source together.
+
 tt-Accessible announces
 *Streaming finished*, and both the start and the end appear in the session history.
 

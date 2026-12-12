@@ -85,7 +85,14 @@ final class StreamMixer {
         var ahead: Double { Double(pendingFrames) - position }
     }
 
-    private let sources: [Source]
+    private var sources: [Source]
+
+    // Called only on the mixer queue. Discard samples captured during setup.
+    func append(_ input: StreamMixerInput) {
+        let next = Source(input: input)
+        next.cursor = input.liveEdge
+        sources.append(next)
+    }
     private var mixBuffer: [Float] = []
 
     /// Keeps the sum under full scale; nil mixes at unity and clips (the tests' bit-exact
@@ -240,7 +247,7 @@ final class MixingCaptureBackend: DeviceStreamCaptureBackend {
     /// About five seconds between diagnostic lines.
     private static let diagnosticBeats = 500
 
-    private let parts: [Part]
+    private var parts: [Part]
     private let output: AudioDeviceStreamSource.PCMRing
     private let mixer: StreamMixer
     private let queue = DispatchQueue(label: "com.ttaccessible.device-stream-mixer", qos: .userInteractive)
@@ -303,6 +310,17 @@ final class MixingCaptureBackend: DeviceStreamCaptureBackend {
     /// ring advancing in real time.
     func setMuted(_ muted: Bool) {
         parts.forEach { $0.backend.setMuted(muted) }
+    }
+
+    // The controller serializes attachment with mute and teardown.
+    func attach(_ additions: [Part], muted: Bool) {
+        for part in additions { part.backend.setMuted(muted) }
+        queue.sync {
+            for part in additions {
+                mixer.append(part.ring)
+                parts.append(part)
+            }
+        }
     }
 
     private func beat() {

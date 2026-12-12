@@ -1374,3 +1374,9 @@
 "ttx.choose" = "Choose an extension";
 "ttx.review" = "Review";
 "ttx.empty" = "No published .ttx release attachments found. Check the repository’s Releases page.";
+"mediaStream.actions" = "Streaming Options…";
+"mediaStream.add" = "Add Another Source…";
+"mediaStream.stopAll" = "Stop Streaming ends all sources. Cancel keeps the current mix.";
+"mediaStream.stopOnly" = "This stream cannot accept another source. Stop Streaming ends the entire broadcast.";
+"mediaStream.add.rejected" = "Choose a different source. The selection overlaps the current mix or the stream has changed.";
+"mediaStream.added" = "Source added.";

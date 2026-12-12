@@ -1,3 +1,17 @@
+## TTAccessible 2.0 bêta 3 (version 69)
+
+### Options de diffusion
+
+- Appuyez sur **Commande + Option + A** pour diffuser du son. Pendant une diffusion, le même raccourci ouvre les **Options de diffusion** sans interrompre le son.
+- Choisissez **Ajouter une autre source** pour intégrer une autre application, VoiceOver ou une entrée audio au mixage en cours. Sélectionnez uniquement les nouvelles sources. Les réglages d’écoute et de sourdine sont conservés.
+- **Arrêter la diffusion** coupe toutes les sources, y compris celles ajoutées ensuite. **Annuler** laisse la diffusion inchangée.
+- Pendant la diffusion de tout le son du Mac, d’un fichier ou d’une adresse, seules les options d’arrêt et d’annulation sont proposées. Pour passer à tout le son du Mac, arrêtez la diffusion puis relancez-la.
+- VoiceOver annonce les ajouts réussis. L’aide Mac présente les nouvelles commandes et le raccourci.
+
+### Tests de la bêta
+
+Le mixage des sources extensibles, même avec une seule entrée, peut ajouter une légère latence. Vérifiez les niveaux et la synchronisation avant une diffusion en direct. Cette version exige macOS 13 ou ultérieur. Elle est signée localement sans notarisation Apple.
+
 ## TTAccessible 2.0 bêta 2 (version 68) — 12 décembre 2026
 
 **macOS 13 Ventura ou ultérieur est requis sur Intel et Apple silicon.** Sous Monterey, conservez la [version 1.13.0](https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v1.13.0).

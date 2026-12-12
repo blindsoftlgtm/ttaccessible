@@ -91,6 +91,56 @@ final class StreamMixerTests: XCTestCase {
         XCTAssertEqual(mixer.stats(ofSource: 0).ratio, 1)
     }
 
+    func testStopAndMuteIncludeAddedSources() throws {
+        final class Capture: DeviceStreamCaptureBackend {
+            var stops = 0
+            var muted = false
+            func start() throws {}
+            func stop() { stops += 1 }
+            func setMuted(_ value: Bool) { muted = value }
+        }
+        func ring() -> AudioDeviceStreamSource.PCMRing {
+            AudioDeviceStreamSource.PCMRing(capacityFrames: 96000, channels: 2)
+        }
+        let first = Capture(), second = Capture()
+        let mix = MixingCaptureBackend(parts: [.init(backend: first, ring: ring(), name: "A")], output: ring())
+        try mix.start()
+        mix.setMuted(true)
+        try second.start()
+        mix.attach([.init(backend: second, ring: ring(), name: "B")], muted: true)
+        XCTAssertTrue(first.muted && second.muted)
+        mix.setMuted(false)
+        XCTAssertFalse(first.muted || second.muted)
+        mix.stop()
+        XCTAssertEqual(first.stops, 1)
+        XCTAssertEqual(second.stops, 1)
+    }
+
+    func testAddWhilePlaying() {
+        let a = FakeInput(), b = FakeInput()
+        let mixer = StreamMixer(inputs: [a])
+        _ = run(mixer, beats: 20) { _ in a.append(frames: self.beat) { _ in 1000 } }
+        b.append(frames: 4000) { _ in 9000 }
+        mixer.append(b)
+        let out = run(mixer, beats: 20) { _ in
+            a.append(frames: self.beat) { _ in 1000 }
+            b.append(frames: self.beat) { _ in 2000 }
+        }
+        XCTAssertEqual(out.first, 1000)
+        XCTAssertEqual(out.last, 3000)
+        XCTAssertEqual(mixer.stats(ofSource: 0).underruns, 0)
+    }
+
+    func testAddingRestrictions() {
+        let a = DeviceStreamCaptureSpec.application(bundleID: "org.example.one", displayName: "One")
+        let b = DeviceStreamCaptureSpec.application(bundleID: "org.example.two", displayName: "Two")
+        XCTAssertTrue(a.accepts(b))
+        XCTAssertFalse(a.accepts(.systemAudio()))
+        XCTAssertFalse(DeviceStreamCaptureSpec.systemAudio().accepts(a))
+        XCTAssertFalse(DeviceStreamCaptureSpec.combining([a,b])!.accepts(a))
+        XCTAssertFalse(DeviceStreamCaptureSpec.combined([.systemAudio(), a], displayName: "Mix").accepts(b))
+    }
+
     func testSourcesAddUp() {
         let a = FakeInput(), b = FakeInput()
         let mixer = StreamMixer(inputs: [a, b])

@@ -284,7 +284,8 @@ final class AudioDeviceStreamSource {
     nonisolated static let outputSampleRate = 48_000
     nonisolated static let outputChannels = 2
 
-    private let spec: DeviceStreamCaptureSpec
+    let streamID = UUID()
+    private(set) var spec: DeviceStreamCaptureSpec
     private let muteSourceOutput: Bool
     /// Passed to the process-tap backend so its transient aggregate device
     /// doesn't trigger a sound-system restart. See `ProcessTapCaptureBackend`.
@@ -359,7 +360,10 @@ final class AudioDeviceStreamSource {
     }
 
     private func makeBackend() throws -> DeviceStreamCaptureBackend {
-        try Self.makeBackend(for: spec, ring: ring, muteSourceOutput: muteSourceOutput,
+        // Give expandable captures a stable output ring and sync clock from the start.
+        let initial: DeviceStreamCaptureSpec = spec.containsSystemAudio
+            ? spec : .combined(spec.partsForMix, displayName: spec.displayName)
+        return try Self.makeBackend(for: initial, ring: ring, muteSourceOutput: muteSourceOutput,
                              suppressDeviceChanges: suppressDeviceChanges)
     }
 
@@ -398,6 +402,31 @@ final class AudioDeviceStreamSource {
             }
             return MixingCaptureBackend(parts: mixedParts, output: ring)
         }
+    }
+
+    func prepareAddition(_ addition: DeviceStreamCaptureSpec, muteOutput: Bool) throws -> [MixingCaptureBackend.Part] {
+        var ready = [MixingCaptureBackend.Part]()
+        do {
+            for part in addition.partsForMix {
+                let input = PCMRing(capacityFrames: Self.outputSampleRate * 2, channels: Self.outputChannels)
+                let capture = try Self.makeBackend(for: part, ring: input, muteSourceOutput: muteOutput,
+                                                   suppressDeviceChanges: suppressDeviceChanges)
+                try capture.start()
+                ready.append(.init(backend: capture, ring: input, name: part.displayName))
+            }
+            return ready
+        } catch {
+            ready.forEach { $0.backend.stop() }
+            throw error
+        }
+    }
+
+    func attach(_ ready: [MixingCaptureBackend.Part], addition: DeviceStreamCaptureSpec, muted: Bool) -> Bool {
+        guard let mixer = backend as? MixingCaptureBackend, spec.accepts(addition),
+              let updated = DeviceStreamCaptureSpec.combining([spec, addition]) else { return false }
+        mixer.attach(ready, muted: muted)
+        spec = updated
+        return true
     }
 
     /// Pause/resume the stream by muting the capture — the backend keeps
@@ -1016,5 +1045,37 @@ final class MediaSyncClock {
         let liveEdge = ring.liveEdge
         guard liveEdge >= captureFrame else { return nil }
         return Double(liveEdge - captureFrame) / Double(AudioDeviceStreamSource.outputSampleRate) + addedLatency
+    }
+}
+
+extension DeviceStreamCaptureSpec {
+    var partsForMix: [Self] {
+        if case .combined(let parts, _) = self { return parts.flatMap(\.partsForMix) }
+        return [self]
+    }
+
+    var containsSystemAudio: Bool {
+        partsForMix.contains {
+            if case .processes(let selection) = $0 { return selection.capturesEntireSystem }
+            return false
+        }
+    }
+
+    func accepts(_ addition: Self) -> Bool {
+        guard !containsSystemAudio, !addition.containsSystemAudio, !addition.partsForMix.isEmpty else { return false }
+        return !partsForMix.contains { old in
+            addition.partsForMix.contains { new in
+                switch (old, new) {
+                case (.processes(let a), .processes(let b)):
+                    return a.bundleIDPrefixes.contains { x in
+                        b.bundleIDPrefixes.contains { y in x.hasPrefix(y) || y.hasPrefix(x) }
+                    }
+                case (.inputDevice(let a), .deviceChannels(let b, _)),
+                     (.deviceChannels(let a, _), .inputDevice(let b)):
+                    return a.uid == b.uid
+                default: return old.persistenceToken == new.persistenceToken
+                }
+            }
+        }
     }
 }

@@ -517,15 +517,11 @@ struct ttaccessibleApp: App {
                 .keyboardShortcut("u", modifiers: [.command, .option])
                 .disabled(menuState.mode != .connectedServer || menuState.isMediaStreamingActive || menuState.isInChannel == false)
 
-                // One item, one key: ⌥⌘A opens the stream dialog, and while any stream runs
-                // the same item and key stop it — Rocco's call, replacing the separate
-                // Stop Streaming item on ⌥⌘. A shortcut that fires a menu item makes
-                // VoiceOver speak the item's title, so the title follows what the key does.
                 Button(menuState.isMediaStreamingActive
-                       ? L10n.text("shortcuts.mediaStream.stop")
+                       ? L10n.text("mediaStream.actions")
                        : L10n.text("shortcuts.mediaStream.startDevice")) {
                     if menuState.isMediaStreamingActive {
-                        appDelegate.stopMediaStreaming()
+                        appDelegate.showStreamingActions()
                     } else {
                         appDelegate.startStreamingMediaFromDevice()
                     }

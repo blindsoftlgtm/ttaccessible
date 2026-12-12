@@ -70,6 +70,7 @@ final class MediaStreamSourceViewController: NSViewController {
     private var applicationSources: [DeviceStreamCaptureSpec]
     private let voiceOverAvailable: Bool
     private let allowsApplicationBrowsing: Bool
+    private let adding: Bool
     private let allowsSystemAudio: Bool
     private let recentTokens: [String]
     private let preselectedToken: String?
@@ -113,12 +114,14 @@ final class MediaStreamSourceViewController: NSViewController {
          voiceOverAvailable: Bool,
          allowsApplicationBrowsing: Bool,
          allowsSystemAudio: Bool,
+         adding: Bool = false,
          recentTokens: [String],
          preselectedToken: String?) {
         self.devices = devices
         self.applicationSources = applicationSources
         self.voiceOverAvailable = voiceOverAvailable
         self.allowsApplicationBrowsing = allowsApplicationBrowsing
+        self.adding = adding
         self.allowsSystemAudio = allowsSystemAudio
         self.recentTokens = recentTokens
         self.preselectedToken = preselectedToken
@@ -136,7 +139,7 @@ final class MediaStreamSourceViewController: NSViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupLayout()
-        selectPreferredSource()
+        if !adding { selectPreferredSource() }
         openGroups = catalog.groupsRevealing(orderedSources.filter(isSelected), open: openGroups)
         rebuildList()
         // Stream starts disabled when nothing was restored.
@@ -209,7 +212,7 @@ final class MediaStreamSourceViewController: NSViewController {
     // MARK: - Setup
 
     private func setupLayout() {
-        let header = NSTextField(wrappingLabelWithString: L10n.text("mediaStream.device.prompt.title"))
+        let header = NSTextField(wrappingLabelWithString: L10n.text(adding ? "mediaStream.add" : "mediaStream.device.prompt.title"))
         header.font = .boldSystemFont(ofSize: NSFont.systemFontSize)
         header.translatesAutoresizingMaskIntoConstraints = false
         // AXHeading by raw value: the typed constant is macOS 26+, this app
@@ -266,6 +269,7 @@ final class MediaStreamSourceViewController: NSViewController {
         // already, and hearing it back a second time reads as an echo.
         monitorCheckbox = NSButton(checkboxWithTitle: L10n.text("mediaStream.device.prompt.monitor"),
                                    target: nil, action: nil)
+        monitorCheckbox.isHidden = adding
         monitorCheckbox.state = .off
         monitorCheckbox.translatesAutoresizingMaskIntoConstraints = false
 
@@ -293,7 +297,7 @@ final class MediaStreamSourceViewController: NSViewController {
         cancelButton.keyEquivalent = "\u{1B}"
         cancelButton.translatesAutoresizingMaskIntoConstraints = false
 
-        streamButton = NSButton(title: L10n.text("mediaStream.device.prompt.start"),
+        streamButton = NSButton(title: L10n.text(adding ? "mediaStream.add" : "mediaStream.device.prompt.start"),
                                 target: self, action: #selector(confirm))
         streamButton.bezelStyle = .rounded
         streamButton.keyEquivalent = "\r"
@@ -348,7 +352,7 @@ final class MediaStreamSourceViewController: NSViewController {
     private func linkKeyViewLoop() {
         var chain: [NSView] = [searchField, outlineView]
         if let browseButton { chain.append(browseButton) }
-        chain.append(monitorCheckbox)
+        if !adding { chain.append(monitorCheckbox) }
         if let muteSourceCheckbox { chain.append(muteSourceCheckbox) }
         chain.append(contentsOf: [cancelButton, streamButton])
         for (index, view) in chain.enumerated() {

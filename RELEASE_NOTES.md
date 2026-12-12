@@ -1,3 +1,17 @@
+## TTAccessible 2.0 beta 3 (build 69)
+
+### Streaming options
+
+- Press **Command–Option–A** to start sharing audio. Press it again while streaming to open **Streaming Options**. The keystroke alone no longer ends your broadcast.
+- Choose **Add Another Source** to bring another app, VoiceOver or an audio input into a live mix. Select only the new sources. Your current sources keep playing, and the mix retains its monitoring and mute settings.
+- Choose **Stop Streaming** to end the whole broadcast, including sources added later. Choose **Cancel** to keep streaming unchanged.
+- While sharing all computer audio, playing a file or streaming a URL, the dialog offers Stop Streaming and Cancel. To change to whole-computer audio, stop first and start a new stream.
+- VoiceOver announces successful additions. Mac Help includes the updated workflow and keyboard shortcut.
+
+### Beta testing
+
+Expandable sources use the mixer even with one input, which can add a small audio delay. Check timing and levels before a live event. This build requires macOS 13 or later. It is locally signed and has not been notarised by Apple.
+
 ## TTAccessible 2.0 beta 2 (build 68) — 12 December 2026
 
 **Requires macOS 13 Ventura or later on Intel or Apple silicon.** Monterey users can continue using [1.13.0](https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v1.13.0).

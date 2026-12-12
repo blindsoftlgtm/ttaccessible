@@ -105,7 +105,7 @@ s'appliquent à celle qui est sélectionnée dans l'arbre des canaux.
 |---|---|
 | Option + Commande + S | Diffuser un fichier média |
 | Option + Commande + U | Diffuser une URL |
-| Option + Commande + A | Diffuser du son de ce Mac, ou arrêter la diffusion en cours |
+| Option + Commande + A | Diffuser du son de ce Mac ou ouvrir les options pour ajouter une source ou tout arrêter |
 | Option + Commande + M | Suspendre un fichier, ou couper le son d'une source en direct |
 
 ## Dans les commandes de diffusion

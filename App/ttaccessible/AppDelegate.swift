@@ -2181,7 +2181,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return streamExtensions.contains(url.pathExtension.lowercased()) == false
     }
 
-    private func promptMediaStreamDevice() {
+    private var showingStreamingActions = false
+
+    func showStreamingActions() {
+        guard !showingStreamingActions, menuState.isMediaStreamingActive else { return }
+        showingStreamingActions = true
+        connectionController.expandableStream { [weak self] streamID in
+            guard let self else { return }
+            defer { self.showingStreamingActions = false }
+            guard self.menuState.isMediaStreamingActive else { return }
+            let alert = NSAlert()
+            alert.messageText = L10n.text("mediaStream.actions")
+            alert.informativeText = L10n.text(streamID == nil ? "mediaStream.stopOnly" : "mediaStream.stopAll")
+            if streamID != nil { alert.addButton(withTitle: L10n.text("mediaStream.add")) }
+            let stop = alert.addButton(withTitle: L10n.text("shortcuts.mediaStream.stop"))
+            stop.keyEquivalent = ""
+            alert.addButton(withTitle: L10n.text("common.cancel")).keyEquivalent = "\u{1b}"
+            let response = alert.runModal()
+            if response == .alertFirstButtonReturn, let streamID {
+                self.promptMediaStreamDevice(addingTo: streamID)
+            } else if response == (streamID == nil ? .alertFirstButtonReturn : .alertSecondButtonReturn) {
+                self.stopMediaStreaming()
+            }
+        }
+    }
+
+    private func promptMediaStreamDevice(addingTo: UUID? = nil) {
         // Source discovery off the main thread: SCK's shareable-content fetch
         // (macOS 13.0–14.1) blocks up to a few seconds on first permission.
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
@@ -2205,7 +2230,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self?.presentMediaStreamSourceDialog(
                     devices: devices,
                     applicationSources: applicationSources,
-                    voiceOverAvailable: voiceOverAvailable
+                    voiceOverAvailable: voiceOverAvailable, addingTo: addingTo
                 )
             }
         }
@@ -2214,12 +2239,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func presentMediaStreamSourceDialog(
         devices: [InputAudioDeviceInfo],
         applicationSources: [DeviceStreamCaptureSpec],
-        voiceOverAvailable: Bool
+        voiceOverAvailable: Bool, addingTo: UUID?
     ) {
         // Capturing everything the Mac plays needs one of the two process
         // backends, so macOS 13 or later — same floor as VoiceOver capture.
         let allowsSystemAudio: Bool
-        if #available(macOS 13.0, *) { allowsSystemAudio = true } else { allowsSystemAudio = false }
+        if #available(macOS 13.0, *) { allowsSystemAudio = addingTo == nil } else { allowsSystemAudio = false }
 
         guard devices.isEmpty == false || applicationSources.isEmpty == false
                 || voiceOverAvailable || allowsSystemAudio else {
@@ -2236,7 +2261,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // two quick ⌘⌥A presses each finished discovery and each presented a
         // sheet, stacking them.
         guard host.presentedViewControllers?.contains(where: { $0 is MediaStreamSourceViewController }) != true,
-              menuState.isMediaStreamingActive == false else { return }
+              menuState.isMediaStreamingActive == (addingTo != nil) else { return }
 
         // The browse-for-any-app entry needs the tap backend's wait-and-attach
         // behavior (14.2+); the SCK tier can only capture running apps.
@@ -2249,6 +2274,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             voiceOverAvailable: voiceOverAvailable,
             allowsApplicationBrowsing: allowsApplicationBrowsing,
             allowsSystemAudio: allowsSystemAudio,
+            adding: addingTo != nil,
             recentTokens: preferencesStore.preferences.recentDeviceStreamSources,
             preselectedToken: preferencesStore.preferences.deviceStreamLastSource
                 ?? preferencesStore.preferences.deviceStreamLastDeviceUID.map { "device:\($0)" }
@@ -2258,11 +2284,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self.connectionController.startStreamingCaptureSource(
                 spec: spec,
                 monitorEnabled: monitorEnabled,
-                muteSourceOutput: muteSourceOutput
+                muteSourceOutput: muteSourceOutput, addingTo: addingTo
             ) { [weak self] result in
                 DispatchQueue.main.async {
                     switch result {
                     case .success:
+                        if addingTo != nil { self?.announceWithVoiceOver(L10n.text("mediaStream.added")) }
                         // Remembered once it streams, like a stream URL: a source that failed
                         // to start never joins Recently used.
                         self?.preferencesStore.mutateDeviceStreamLastSource(spec)

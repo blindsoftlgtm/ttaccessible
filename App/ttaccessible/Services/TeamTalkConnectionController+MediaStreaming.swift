@@ -177,8 +177,13 @@ extension TeamTalkConnectionController {
         spec: DeviceStreamCaptureSpec,
         monitorEnabled: Bool,
         muteSourceOutput: Bool = false,
+        addingTo: UUID? = nil,
         completion: @escaping (Result<Void, Error>) -> Void
     ) {
+        if let addingTo {
+            appendCapture(spec, id: addingTo, muteOutput: muteSourceOutput, completion: completion)
+            return
+        }
         // Open the capture OFF the controller queue: capture setup and the
         // loopback server's readiness wait (up to 5s) must not block the SDK's
         // serial event loop.
@@ -705,4 +710,45 @@ struct MediaStreamingProgress: Equatable {
         durationMSec: 0,
         broadcastGainPercent: 50
     )
+}
+
+extension TeamTalkConnectionController {
+    func expandableStream(_ completion: @escaping (UUID?) -> Void) {
+        queue.async {
+            let id = self.deviceStreamSource.flatMap { $0.spec.containsSystemAudio ? nil : $0.streamID }
+            DispatchQueue.main.async { completion(id) }
+        }
+    }
+
+    private func appendCapture(_ spec: DeviceStreamCaptureSpec, id: UUID, muteOutput: Bool,
+                               completion: @escaping (Result<Void, Error>) -> Void) {
+        queue.async {
+            let rejected = TeamTalkConnectionError.internalError(L10n.text("mediaStream.add.rejected"))
+            guard self.mediaStreamingActive, let source = self.deviceStreamSource,
+                  source.streamID == id, source.spec.accepts(spec) else {
+                self.finishOnMain(.failure(rejected), completion: completion)
+                return
+            }
+            DispatchQueue.global(qos: .userInitiated).async {
+                do {
+                    let parts = try source.prepareAddition(spec, muteOutput: muteOutput)
+                    self.queue.async {
+                        guard self.mediaStreamingActive, self.deviceStreamSource === source,
+                              let instance = self.instance, let record = self.connectedRecord,
+                              source.attach(parts, addition: spec, muted: self.mediaStreamingPaused) else {
+                            DispatchQueue.global(qos: .userInitiated).async { parts.forEach { $0.backend.stop() } }
+                            self.finishOnMain(.failure(rejected), completion: completion)
+                            return
+                        }
+                        self.mediaStreamingFileName = source.displayName
+                        self.publishSessionLocked(instance: instance, record: record, invalidation: .audio)
+                        self.publishMediaStreamingProgressLocked()
+                        self.finishOnMain(.success(()), completion: completion)
+                    }
+                } catch {
+                    self.finishOnMain(.failure(error), completion: completion)
+                }
+            }
+        }
+    }
 }

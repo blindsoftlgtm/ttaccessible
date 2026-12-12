@@ -122,11 +122,14 @@ ce que vous rétablissiez le son.
 Le volume diffusé règle le niveau auquel le flux part vers le canal, indépendamment du niveau auquel
 vous l'écoutez. À 0 %, plus rien ne part.
 
-## Arrêter la diffusion
+## Ajouter une source ou arrêter la diffusion
 
-Appuyez de nouveau sur Option + Commande + A, ou choisissez Raccourcis > Arrêter la diffusion.
-Pendant une diffusion, la commande Diffuser du son de ce Mac devient Arrêter la diffusion. Elle
-arrête tout ce qui est diffusé, qu'il s'agisse du son de ce Mac, d'un fichier ou d'une adresse.
+Pendant une diffusion, appuyez sur Option + Commande + A ou choisissez Raccourcis > Options de diffusion.
+
+- Choisissez **Ajouter une autre source** pour ajouter une application, VoiceOver ou une entrée audio. Sélectionnez uniquement les nouvelles sources. Le mixage reste actif et conserve les réglages d’écoute et de sourdine.
+- L’ajout est indisponible pendant la diffusion de tout le son du Mac, d’un fichier ou d’une adresse. Pour diffuser tout le son du Mac, arrêtez la diffusion puis relancez-la.
+- Choisissez **Annuler** pour conserver le mixage ou **Arrêter la diffusion** pour couper toutes les sources.
+
 tt-Accessible annonce *Diffusion terminée*, et le début comme la fin apparaissent dans l'historique
 de session.
 

@@ -1372,3 +1372,9 @@
 "ttx.choose" = "Choisir une extension";
 "ttx.review" = "Examiner";
 "ttx.empty" = "Aucun fichier .ttx publié. Vérifiez la page des versions du dépôt GitHub.";
+"mediaStream.actions" = "Options de diffusion…";
+"mediaStream.add" = "Ajouter une autre source…";
+"mediaStream.stopAll" = "Arrêter la diffusion coupe toutes les sources. Annuler conserve le mixage actuel.";
+"mediaStream.stopOnly" = "Cette diffusion ne peut pas recevoir de source supplémentaire. Arrêter la diffusion coupe toutes les sources.";
+"mediaStream.add.rejected" = "Choisissez une autre source. Cette sélection recoupe le mixage ou la diffusion a changé.";
+"mediaStream.added" = "Source ajoutée.";
