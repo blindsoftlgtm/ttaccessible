@@ -41,5 +41,6 @@ qui se passe sur le serveur, et vous pouvez régler chaque personne que vous ent
 - [Modifier les réglages de tt-Accessible](preferences.html)
 - [Choisir les sons et les annonces](sounds-announcements.html)
 - [Utiliser plusieurs profils à la fois](profiles.html)
+- [Installer et créer des extensions](extensions.html)
 - [Raccourcis clavier](shortcuts.html)
 - [Si quelque chose ne fonctionne pas](troubleshooting.html)

@@ -41,5 +41,6 @@ adjust each person you hear.
 - [Change tt-Accessible settings](preferences.html)
 - [Choose sounds and announcements](sounds-announcements.html)
 - [Use several profiles at once](profiles.html)
+- [Install and create extensions](extensions.html)
 - [Keyboard shortcuts](shortcuts.html)
 - [If something doesn't work](troubleshooting.html)

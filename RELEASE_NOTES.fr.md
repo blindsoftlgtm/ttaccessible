@@ -1,3 +1,28 @@
+## TTAccessible 2.0 bêta 2 (version 68) — 12 décembre 2026
+
+**macOS 13 Ventura ou ultérieur est requis sur Intel et Apple silicon.** Sous Monterey, conservez la [version 1.13.0](https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v1.13.0).
+
+### Installer des extensions TeamTalk
+
+- Choisissez **TTAccessible → Installer une extension**, puis **Depuis un fichier** pour un fichier .ttx local ou **Depuis un lien** pour un téléchargement HTTPS direct.
+- **Depuis une source** propose par défaut [TTAccessible Extensions](https://github.com/blindsoftlgtm/TTAccessible-Extensions) à chaque ouverture. Choisissez Télécharger ou saisissez l’adresse d’un autre dépôt GitHub public.
+- Sélectionnez le fichier et la version. Seuls les fichiers .ttx joints aux versions publiées hors préversions apparaissent. Un message indique si aucune extension ne convient.
+- Vérifiez les actions avant l’installation ou le remplacement d’une extension du même nom. Le menu **Extensions** permet de lancer un outil ou de le supprimer. Choisissez des auteurs de confiance.
+
+### Fonctions disponibles
+
+- Accédez aux comptes, aux bannissements et aux propriétés du serveur selon vos droits. Les résumés de conversation restent intégrés et accessibles avec Option–Maj–Commande–R.
+- Les outils Apple Intelligence traitent le texte que vous saisissez et affichent le résultat dans leur fenêtre. Les extensions ne peuvent ni lire automatiquement les messages, le son du microphone ou les identifiants, ni publier de messages.
+- Ces outils et les résumés nécessitent macOS 26 ou ultérieur, un Mac compatible et un modèle local disponible. Vérifiez le résultat avant de le partager.
+
+### Créer et publier un outil
+
+Le [guide du SDK Python](https://github.com/blindsoftlgtm/TTAccessible-Extensions#readme) et l’aide Mac proposent des exemples de code. Python sert à créer le fichier. L’application lit les données sans exécuter Python. Pour distribuer votre outil via Depuis une source, joignez le fichier .ttx à une version publiée dans votre dépôt GitHub public.
+
+### Installation
+
+L’application est signée localement sans notarisation Apple. macOS peut bloquer le lancement manuel ou redemander les autorisations du microphone et de la reconnaissance vocale.
+
 ## TTAccessible 2.0 bêta 1 (version 67) — 12 décembre 2026
 
 **Fin de la prise en charge de macOS 12 Monterey. Cette bêta exige macOS 13 Ventura ou ultérieur.** Sur Monterey, conservez [TTAccessible 1.13.0](https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v1.13.0). La mise à jour exclut Monterey. Si vous copiez l’application manuellement, macOS en bloque le lancement normal et affiche son avertissement de compatibilité.

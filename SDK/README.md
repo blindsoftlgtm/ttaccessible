@@ -50,3 +50,15 @@ tools.intelligence("List decisions", "Extract decisions and action items from th
 tools.intelligence("Plain language", "Rewrite the supplied text in plain language using short sentences. Keep technical names intact.")
 tools.build(Path(__file__).with_name("Discussion.ttx"))
 ```
+
+## Build a checklist tool
+
+Save this as checklist.py beside ttx.py and run `python3 checklist.py`. Install Checklist.ttx from a file and enter notes to create a checklist on a compatible Mac.
+
+```python
+from ttx import Extension
+
+tool = Extension("Checklist")
+tool.intelligence("Create checklist", "Convert my notes into a checklist. Include only tasks explicitly mentioned. Keep deadlines unchanged.")
+tool.build("Checklist.ttx")
+```

@@ -6,6 +6,8 @@ The official TeamTalk Qt client on Mac has significant accessibility issues — 
 
 ## Features
 
+- [TeamTalk Extensions and Python SDK](SDK/README.md) in 2.0 beta 2. See [installation and a working example](Help/Source/en/95-extensions.md).
+
 - **Full VoiceOver support** — every window, menu, control, and navigation flow is built for screen readers
 - **Full keyboard navigation** — Cmd+1/2/3/4 for UI areas, F5/F6/F7 for identity and channels, and many more
 - **Native macOS interface** — real AppKit + SwiftUI, not a cross-platform wrapper
