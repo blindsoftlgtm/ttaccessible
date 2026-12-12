@@ -1373,3 +1373,4 @@
 "ttx.fetch" = "Download";
 "ttx.choose" = "Choose an extension";
 "ttx.review" = "Review";
+"ttx.empty" = "No published .ttx release attachments found. Check the repository’s Releases page.";

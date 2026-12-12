@@ -81,16 +81,35 @@ nonisolated struct TTX: Codable, Identifiable {
                 let url = try TTX.address(address, source: source)
                 let session = URLSession(configuration: .ephemeral)
                 defer { session.invalidateAndCancel() }
-                let (bytes, response) = try await session.bytes(from: url)
-                guard response.url?.scheme == "https", (response as? HTTPURLResponse)?.statusCode == 200
-                    else { throw URLError(.badServerResponse) }
-                var data = Data()
-                for try await byte in bytes {
-                    guard data.count < 65536 else { throw URLError(.dataLengthExceedsMaximum) }
-                    data.append(byte)
+                func download(_ target: URL, limit: Int) async throws -> Data {
+                    let (bytes, response) = try await session.bytes(from: target)
+                    guard response.url?.scheme == "https", (response as? HTTPURLResponse)?.statusCode == 200
+                        else { throw URLError(.badServerResponse) }
+                    var data = Data()
+                    for try await byte in bytes {
+                        guard data.count < limit else { throw URLError(.dataLengthExceedsMaximum) }
+                        data.append(byte)
+                    }
+                    return data
                 }
-                if !source { review(try TTX.parse(data)); return }
-                let items = try TTX.catalogue(data)
+                if !source { review(try TTX.parse(await download(url, limit: 65536))); return }
+                var items = [TTX.Asset]()
+                var page = 1
+                while true {
+                    let target = url.appending(queryItems: [URLQueryItem(name: "per_page", value: "100"),
+                                                            URLQueryItem(name: "page", value: String(page))])
+                    let data = try await download(target, limit: 8388608)
+                    let releases = try JSONDecoder().decode([TTX.Release].self, from: data)
+                    items += TTX.assets(releases, api: url)
+                    if releases.count < 100 { break }
+                    page += 1
+                }
+                guard !items.isEmpty else {
+                    let empty = NSAlert()
+                    empty.messageText = L10n.text("ttx.empty")
+                    empty.runModal()
+                    return
+                }
                 let picker = NSPopUpButton(frame: NSRect(x: 0, y: 0, width: 330, height: 30))
                 picker.addItems(withTitles: items.map(\.name))
                 let choice = NSAlert()
@@ -100,7 +119,9 @@ nonisolated struct TTX: Codable, Identifiable {
                 choice.addButton(withTitle: L10n.text("ttx.review"))
                 choice.addButton(withTitle: L10n.text("ttx.cancel"))
                 if choice.runModal() == .alertFirstButtonReturn, items.indices.contains(picker.indexOfSelectedItem) {
-                    review(items[picker.indexOfSelectedItem])
+                    let selected = items[picker.indexOfSelectedItem]
+                    let package = try await download(selected.url, limit: 65536)
+                    review(try TTX.parse(package))
                 }
             } catch { NSAlert(error: error).runModal() }
         }
@@ -203,19 +224,52 @@ extension TTX {
         guard let url = URL(string: text.trimmingCharacters(in: .whitespacesAndNewlines)),
               url.scheme == "https", url.host?.isEmpty == false, url.user == nil, url.password == nil
         else { throw URLError(.badURL) }
-        if !source { return url }
+        if !source {
+            let host = url.host?.lowercased()
+            guard host != "raw.githubusercontent.com", host != "github.com" || isAsset(url)
+                else { throw URLError(.badURL) }
+            return url
+        }
         let parts = url.path.split(separator: "/")
         guard url.host?.lowercased() == "github.com", parts.count == 2,
               parts.allSatisfy({ $0.range(of: "^[a-zA-Z0-9_-][a-zA-Z0-9._-]*$", options: .regularExpression) != nil }),
-              let raw = URL(string: "https://raw.githubusercontent.com/\(parts[0])/\(parts[1])/HEAD/extensions.json")
+              let raw = URL(string: "https://api.github.com/repos/\(parts[0])/\(parts[1])/releases")
         else { throw URLError(.badURL) }
         return raw
     }
 
-    nonisolated static func catalogue(_ data: Data) throws -> [TTX] {
-        guard data.count <= 65536, let entries = try? JSONDecoder().decode([TTX].self, from: data),
-              (1...20).contains(entries.count), Set(entries.map(\.name)).count == entries.count
-        else { throw CocoaError(.fileReadCorruptFile) }
-        return try entries.map { try parse(JSONEncoder().encode($0)) }
+    nonisolated struct Release: Decodable {
+        let tag_name: String
+        let draft, prerelease: Bool
+        let assets: [Attachment]
+        struct Attachment: Decodable {
+            let name, state: String
+            let size: Int
+            let browser_download_url: String
+        }
+    }
+    nonisolated struct Asset {
+        let name: String
+        let url: URL
+    }
+    nonisolated static func isAsset(_ url: URL) -> Bool {
+        let path = url.pathComponents
+        return url.scheme == "https" && url.host == "github.com" && url.port == nil &&
+            url.user == nil && url.password == nil && path.count >= 7 &&
+            path[3] == "releases" && path[4] == "download" && url.pathExtension.lowercased() == "ttx"
+    }
+    nonisolated static func assets(_ releases: [Release], api: URL) -> [Asset] {
+        let repo = api.pathComponents.dropFirst(2).prefix(2).joined(separator: "/").lowercased()
+        var result = [Asset]()
+        for release in releases where !release.draft && !release.prerelease {
+            for file in release.assets {
+                guard file.state == "uploaded", (1...65536).contains(file.size),
+                      let url = URL(string: file.browser_download_url), isAsset(url),
+                      url.pathComponents.dropFirst().prefix(2).joined(separator: "/").lowercased() == repo,
+                      url.lastPathComponent == file.name else { continue }
+                result.append(Asset(name: file.name + " — " + release.tag_name, url: url))
+            }
+        }
+        return result
     }
 }

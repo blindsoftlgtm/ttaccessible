@@ -1371,3 +1371,4 @@
 "ttx.fetch" = "Télécharger";
 "ttx.choose" = "Choisir une extension";
 "ttx.review" = "Examiner";
+"ttx.empty" = "Aucun fichier .ttx publié. Vérifiez la page des versions du dépôt GitHub.";
