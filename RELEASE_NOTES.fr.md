@@ -1,3 +1,13 @@
+## TTAccessible 2.0 bêta 4 (version 70)
+
+### Mixeur des sources diffusées
+
+- Pendant une diffusion audio en direct, appuyez sur **Commande + Option + A** puis choisissez **Mixeur des sources diffusées** ou utilisez le bouton au-dessus du mixeur du canal.
+- Choisissez une entrée et réglez le volume de 0 à 200 % et le panoramique de gauche à droite. Les changements sont immédiats. Utilisez une écoute stéréo pour entendre la séparation.
+- Les applications sélectionnées ensemble disposent de réglages indépendants. Les nouvelles sources démarrent à 100 % au centre sans modifier les autres réglages.
+- Le centre conserve la stéréo. Aux extrémités, les deux canaux sont réunis du côté choisi. Le son de tout le Mac dispose aussi de ces réglages et bloque toujours l’ajout de sources.
+- **Réinitialiser cette source** ne modifie que la source choisie. **Terminé** conserve les réglages jusqu’à la fin de la diffusion. Ces réglages ne concernent pas les fichiers et les adresses.
+
 ## TTAccessible 2.0 bêta 3 (version 69)
 
 ### Options de diffusion

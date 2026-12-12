@@ -122,6 +122,12 @@ ce que vous rétablissiez le son.
 Le volume diffusé règle le niveau auquel le flux part vers le canal, indépendamment du niveau auquel
 vous l'écoutez. À 0 %, plus rien ne part.
 
+## Régler le volume et le panoramique des sources
+
+Ouvrez **Mixeur des sources diffusées** au-dessus du mixeur du canal ou avec Option + Commande + A. Choisissez une source et réglez le volume de 0 à 200 % et le panoramique de gauche à droite. Les auditeurs entendent les changements immédiatement. Placez par exemple trois applications à gauche, à 50 % à gauche et à droite. La séparation exige une écoute stéréo.
+
+Le centre conserve la stéréo. À chaque extrémité, les deux canaux sont réunis du côté choisi. Le son de tout le Mac dispose de ces réglages sans autoriser d’ajout de source. Réinitialiser cette source rétablit le volume à 100 % et le panoramique au centre. Terminé conserve les réglages jusqu’à la fin de la diffusion.
+
 ## Ajouter une source ou arrêter la diffusion
 
 Pendant une diffusion, appuyez sur Option + Commande + A ou choisissez Raccourcis > Options de diffusion.

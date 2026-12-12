@@ -65,7 +65,15 @@ final class StreamMixer {
     /// Most frames pulled from a source's ring in one go.
     private static let maxPullFrames = AudioDeviceStreamSource.outputSampleRate * 2
 
+    nonisolated struct Level: Equatable {
+        var gain: Float = 1
+        var pan: Float = 0
+    }
+
     private nonisolated final class Source {
+        var level = Level()
+        var target = Level()
+        var ramp = 0
         let input: StreamMixerInput
         var cursor: UInt64 = 0
         /// Samples pulled but not yet played, interleaved, as Float. `position` is the play
@@ -102,6 +110,15 @@ final class StreamMixer {
     init(inputs: [StreamMixerInput], limiter: PeakLimiter? = nil) {
         sources = inputs.map(Source.init)
         self.limiter = limiter
+    }
+
+    func level(_ index: Int) -> Level { sources[index].target }
+
+    func setLevel(_ level: Level, at index: Int) {
+        guard sources.indices.contains(index), level.gain.isFinite, level.pan.isFinite else { return }
+        let source = sources[index]
+        source.target = Level(gain: min(2, max(0, level.gain)), pan: min(1, max(-1, level.pan)))
+        source.ramp = 240 // Five milliseconds at 48 kHz.
     }
 
     func stats(ofSource index: Int) -> SourceStats {
@@ -167,15 +184,21 @@ final class StreamMixer {
                         return
                     }
                     let t = Float(source.position - Double(base))
-                    for channel in 0 ..< channels {
-                        mix[frame * channels + channel] += Self.interpolate(
-                            pending[(base - 1) * channels + channel],
-                            pending[base * channels + channel],
-                            pending[(base + 1) * channels + channel],
-                            pending[(base + 2) * channels + channel],
-                            t
-                        )
+                    if source.ramp > 0 {
+                        source.level.gain += (source.target.gain - source.level.gain) / Float(source.ramp)
+                        source.level.pan += (source.target.pan - source.level.pan) / Float(source.ramp)
+                        source.ramp -= 1
                     }
+                    let i = base * channels
+                    let l = Self.interpolate(pending[i-2], pending[i], pending[i+2], pending[i+4], t)
+                    let r = Self.interpolate(pending[i-1], pending[i+1], pending[i+3], pending[i+5], t)
+                    let pan = source.level.pan
+                    let gain = source.level.gain
+                    // Preserve stereo at centre. Fold both channels towards the chosen side.
+                    let mono = (l + r) * 0.5
+                    let width = 1 - abs(pan)
+                    mix[frame * channels] += gain * (width * l + max(0, -pan) * mono)
+                    mix[frame * channels + 1] += gain * (width * r + max(0, pan) * mono)
                     source.position += source.ratio
                 }
             }
@@ -321,6 +344,14 @@ final class MixingCaptureBackend: DeviceStreamCaptureBackend {
                 parts.append(part)
             }
         }
+    }
+
+    func levels() -> [(String, StreamMixer.Level)] {
+        queue.sync { parts.indices.map { (parts[$0].name, mixer.level($0)) } }
+    }
+
+    func setLevel(_ level: StreamMixer.Level, at index: Int) {
+        queue.async { self.mixer.setLevel(level, at: index) }
     }
 
     private func beat() {

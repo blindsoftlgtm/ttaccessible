@@ -1,3 +1,13 @@
+## TTAccessible 2.0 beta 4 (build 70)
+
+### Stream Source Mixer
+
+- During live audio sharing, press **Command–Option–A** and choose **Stream Source Mixer**, or use the button above the channel mixer.
+- Choose an input by name. Volume ranges from 0% to 200%. Pan ranges from full left through centre to full right. Changes affect listeners immediately. Stereo playback is needed to hear separation.
+- Applications selected together have separate controls. Sources added during a broadcast start at 100% and centre. Existing settings remain in place.
+- At centre, stereo channels stay separate. At either extreme, both channels are combined on the chosen side. Whole-computer audio also has these controls and still blocks additional sources.
+- **Reset This Source** restores only that input. **Done** keeps the settings until the broadcast ends. The mixer does not change your saved settings for other listeners or apply to file and URL streams.
+
 ## TTAccessible 2.0 beta 3 (build 69)
 
 ### Streaming options

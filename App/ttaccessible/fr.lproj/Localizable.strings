@@ -1378,3 +1378,10 @@
 "mediaStream.stopOnly" = "Cette diffusion ne peut pas recevoir de source supplémentaire. Arrêter la diffusion coupe toutes les sources.";
 "mediaStream.add.rejected" = "Choisissez une autre source. Cette sélection recoupe le mixage ou la diffusion a changé.";
 "mediaStream.added" = "Source ajoutée.";
+"sourceMix.title" = "Mixeur des sources diffusées…";
+"sourceMix.info" = "Les réglages modifient immédiatement le son diffusé. Le centre conserve la stéréo. Les réglages sont réinitialisés en fin de diffusion.";
+"sourceMix.source" = "Source";
+"sourceMix.volume" = "Volume";
+"sourceMix.pan" = "Panoramique";
+"sourceMix.reset" = "Réinitialiser cette source";
+"sourceMix.done" = "Terminé";

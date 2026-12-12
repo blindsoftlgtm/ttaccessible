@@ -2183,6 +2183,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private var showingStreamingActions = false
 
+    func showStreamMixer() { connectionController.presentStreamMixer() }
+
     func showStreamingActions() {
         guard !showingStreamingActions, menuState.isMediaStreamingActive else { return }
         showingStreamingActions = true
@@ -2196,12 +2198,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             if streamID != nil { alert.addButton(withTitle: L10n.text("mediaStream.add")) }
             let stop = alert.addButton(withTitle: L10n.text("shortcuts.mediaStream.stop"))
             stop.keyEquivalent = ""
+            let live = self.menuState.isMediaStreamingLive
+            if live { alert.addButton(withTitle: L10n.text("sourceMix.title")) }
             alert.addButton(withTitle: L10n.text("common.cancel")).keyEquivalent = "\u{1b}"
             let response = alert.runModal()
             if response == .alertFirstButtonReturn, let streamID {
                 self.promptMediaStreamDevice(addingTo: streamID)
             } else if response == (streamID == nil ? .alertFirstButtonReturn : .alertSecondButtonReturn) {
                 self.stopMediaStreaming()
+            } else if live && response == (streamID == nil ? .alertSecondButtonReturn : .alertThirdButtonReturn) {
+                self.showStreamMixer()
             }
         }
     }

@@ -606,7 +606,7 @@ final class MediaStreamSourceViewController: NSViewController {
 
     /// The single spec the capture backends consume, or nil when nothing is ticked.
     private var resolvedSpec: DeviceStreamCaptureSpec? {
-        DeviceStreamCaptureSpec.combining(
+        DeviceStreamCaptureSpec.independentMix(
             DeviceStreamCaptureSpec.devicesToStream(devices: selectedDevices, channels: selectedDeviceChannels)
                 + (systemAudioSelected ? [.systemAudio()] : selectedApplications)
         )

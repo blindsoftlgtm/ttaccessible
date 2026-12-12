@@ -441,6 +441,9 @@ struct ttaccessibleApp: App {
                 .keyboardShortcut("4", modifiers: [.command])
                 .disabled(menuState.mode != .connectedServer)
 
+                Button(L10n.text("sourceMix.title")) { appDelegate.showStreamMixer() }
+                    .disabled(!menuState.isMediaStreamingActive || !menuState.isMediaStreamingLive)
+
                 Button(L10n.text("mixer.menu.open")) {
                     appDelegate.focusChannelMixerArea()
                 }

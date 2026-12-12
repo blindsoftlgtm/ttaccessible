@@ -293,6 +293,7 @@ final class AudioDeviceStreamSource {
     private let ring = PCMRing(capacityFrames: outputSampleRate * 2, channels: outputChannels)
     private let serverQueue = DispatchQueue(label: "com.ttaccessible.device-stream-server")
     private var backend: DeviceStreamCaptureBackend?
+    var liveMixer: MixingCaptureBackend? { backend as? MixingCaptureBackend }
 
     /// Media-position → capture-time mapping for the voice-sync feature: the
     /// active connection publishes where its media timeline sits in the ring,
@@ -361,8 +362,7 @@ final class AudioDeviceStreamSource {
 
     private func makeBackend() throws -> DeviceStreamCaptureBackend {
         // Give expandable captures a stable output ring and sync clock from the start.
-        let initial: DeviceStreamCaptureSpec = spec.containsSystemAudio
-            ? spec : .combined(spec.partsForMix, displayName: spec.displayName)
+        let initial: DeviceStreamCaptureSpec = .combined(spec.partsForMix, displayName: spec.displayName)
         return try Self.makeBackend(for: initial, ring: ring, muteSourceOutput: muteSourceOutput,
                              suppressDeviceChanges: suppressDeviceChanges)
     }
@@ -423,7 +423,7 @@ final class AudioDeviceStreamSource {
 
     func attach(_ ready: [MixingCaptureBackend.Part], addition: DeviceStreamCaptureSpec, muted: Bool) -> Bool {
         guard let mixer = backend as? MixingCaptureBackend, spec.accepts(addition),
-              let updated = DeviceStreamCaptureSpec.combining([spec, addition]) else { return false }
+              let updated = DeviceStreamCaptureSpec.independentMix([spec, addition]) else { return false }
         mixer.attach(ready, muted: muted)
         spec = updated
         return true
@@ -1049,6 +1049,13 @@ final class MediaSyncClock {
 }
 
 extension DeviceStreamCaptureSpec {
+    static func independentMix(_ selections: [Self]) -> Self? {
+        guard let combined = combining(selections) else { return nil }
+        let parts = selections.flatMap(\.partsForMix)
+        guard parts.count > 1, !combined.containsSystemAudio else { return combined }
+        return .combined(parts, displayName: combined.displayName)
+    }
+
     var partsForMix: [Self] {
         if case .combined(let parts, _) = self { return parts.flatMap(\.partsForMix) }
         return [self]

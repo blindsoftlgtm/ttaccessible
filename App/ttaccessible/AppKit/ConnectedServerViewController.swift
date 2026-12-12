@@ -125,6 +125,13 @@ final class ConnectedServerViewController: NSViewController {
     let microphoneButton = NSButton(title: "", target: nil, action: nil)
     let collapsibleVideoPanel = CollapsibleVideoPanelView()
     lazy var channelMixerCoordinator = ChannelMixerCoordinator(controller: connectionController)
+    lazy var streamMixerButton: NSButton = {
+        let button = NSButton(title: L10n.text("sourceMix.title"), target: self, action: #selector(openStreamMixer))
+        button.isHidden = true
+        return button
+    }()
+    @objc private func openStreamMixer() { connectionController.presentStreamMixer() }
+
     lazy var channelMixerSectionView: NSView = buildChannelMixerSection()
     lazy var channelMixerKeyboardController = ChannelMixerKeyboardController(
         coordinator: channelMixerCoordinator,
@@ -601,6 +608,7 @@ final class ConnectedServerViewController: NSViewController {
         let mainStack = NSStackView(views: [
             collapsibleVideoPanel,
             audioControlsStack,
+            streamMixerButton,
             channelMixerSectionView,
             chatTitleLabel,
             chatScrollView,
@@ -819,6 +827,7 @@ final class ConnectedServerViewController: NSViewController {
     }
 
     func applyMediaStreamingProgress(_ progress: MediaStreamingProgress) {
+        streamMixerButton.isHidden = !progress.isActive || !progress.sourceKind.pauseMutesSource
         embeddedMediaStreamingControls.update(with: progress)
     }
 

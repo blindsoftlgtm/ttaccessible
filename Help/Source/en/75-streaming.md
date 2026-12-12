@@ -109,6 +109,12 @@ The channel still sees you streaming and hears nothing, until you unmute.
 The broadcast volume sets how loud the stream is sent to the channel, independently of the level you
 listen at. At 0%, nothing goes out.
 
+## Pan and balance a live stream
+
+Open **Stream Source Mixer** above the channel mixer, or press Option-Command-A and choose it. Pick a source, then adjust Volume (0–200%) and Pan (100% left to 100% right). Listeners hear changes immediately. Try placing one app fully left, another 50% left and a third fully right. You need stereo playback to hear separation.
+
+Centre preserves the original stereo image. Full pan combines both channels on the chosen side. All audio from this Mac has its own controls, but you cannot add another source while sharing it. Reset This Source returns the selected input to 100% and centre. Done keeps the mix until the stream ends.
+
 ## Add a source or stop streaming
 
 Press Option-Command-A during a stream or choose Shortcuts > Streaming Options.

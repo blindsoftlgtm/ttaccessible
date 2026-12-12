@@ -31,6 +31,10 @@ final class StreamMixerTests: XCTestCase {
             }
         }
 
+        func stereo(_ left: Int16, _ right: Int16) {
+            for _ in 0..<4000 { samples.append(contentsOf: [left, right]) }
+        }
+
         func read(from cursor: UInt64, maxFrames: Int) -> ([Int16], Int, UInt64) {
             let edge = liveEdge
             guard edge > cursor, maxFrames > 0 else { return ([], 0, cursor) }
@@ -139,6 +143,41 @@ final class StreamMixerTests: XCTestCase {
         XCTAssertFalse(DeviceStreamCaptureSpec.systemAudio().accepts(a))
         XCTAssertFalse(DeviceStreamCaptureSpec.combining([a,b])!.accepts(a))
         XCTAssertFalse(DeviceStreamCaptureSpec.combined([.systemAudio(), a], displayName: "Mix").accepts(b))
+    }
+
+    func testThreeIndependentPositionsAndVolumes() {
+        let inputs = [FakeInput(), FakeInput(), FakeInput()]
+        inputs.forEach { $0.stereo(1000, 1000) }
+        let mix = StreamMixer(inputs: inputs)
+        mix.setLevel(.init(gain: 0.5, pan: -1), at: 0)
+        mix.setLevel(.init(gain: 1, pan: -0.5), at: 1)
+        mix.setLevel(.init(gain: 1.5, pan: 1), at: 2)
+        var block = [Int16]()
+        mix.mix(frames: 480, into: &block)
+        XCTAssertEqual(Array(block.suffix(2)), [1500, 2000])
+        mix.setLevel(.init(gain: 0, pan: 0), at: 1)
+        mix.mix(frames: 480, into: &block)
+        XCTAssertEqual(Array(block.suffix(2)), [500, 1500])
+    }
+
+    func testStereoAndReset() {
+        let input = FakeInput()
+        input.stereo(200, 1800)
+        let mix = StreamMixer(inputs: [input])
+        var block = [Int16]()
+        for (pan, expected): (Float, [Int16]) in [(0,[200,1800]), (-1,[1000,0]), (1,[0,1000]), (0,[200,1800])] {
+            mix.setLevel(.init(gain: 1, pan: pan), at: 0)
+            mix.mix(frames: 480, into: &block)
+            XCTAssertEqual(Array(block.suffix(2)), expected)
+        }
+    }
+
+    func testSeparateAppPartsAndExclusiveMacAudio() throws {
+        let a = DeviceStreamCaptureSpec.application(bundleID: "one", displayName: "One")
+        let b = DeviceStreamCaptureSpec.application(bundleID: "two", displayName: "Two")
+        let spec = try XCTUnwrap(DeviceStreamCaptureSpec.independentMix([a,b]))
+        XCTAssertEqual(spec.partsForMix, [a,b])
+        XCTAssertEqual(DeviceStreamCaptureSpec.independentMix([a,.systemAudio()]), .systemAudio())
     }
 
     func testSourcesAddUp() {

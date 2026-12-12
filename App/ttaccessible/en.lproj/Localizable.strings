@@ -1380,3 +1380,10 @@
 "mediaStream.stopOnly" = "This stream cannot accept another source. Stop Streaming ends the entire broadcast.";
 "mediaStream.add.rejected" = "Choose a different source. The selection overlaps the current mix or the stream has changed.";
 "mediaStream.added" = "Source added.";
+"sourceMix.title" = "Stream Source Mixer…";
+"sourceMix.info" = "Changes affect what listeners hear immediately. Centre preserves stereo. Settings reset when streaming ends.";
+"sourceMix.source" = "Source";
+"sourceMix.volume" = "Volume";
+"sourceMix.pan" = "Pan";
+"sourceMix.reset" = "Reset This Source";
+"sourceMix.done" = "Done";
