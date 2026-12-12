@@ -5,7 +5,7 @@ keywords: installation, premier lancement, langue, autorisation micro, mise à j
 anchor: getting-started
 ---
 
-Vous pouvez installer tt-Accessible sur tout Mac équipé de macOS 12 (Monterey) ou d'une version
+Vous pouvez installer tt-Accessible sur tout Mac équipé de macOS 13 (Ventura) ou d'une version
 ultérieure. Pour parler avec d'autres personnes, il vous faut aussi un micro et les coordonnées d'un
 serveur TeamTalk 5 — ou un fichier `.tt` ou un lien `tt://` que quelqu'un vous a transmis. Pour
 écouter, le micro n'est pas nécessaire.

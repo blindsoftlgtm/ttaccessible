@@ -1328,7 +1328,7 @@ extension TeamTalkConnectionController {
             return
         }
         let inChannel = TT_GetMyChannelID(instance) > 0
-        let transmitting = isEffectivelyTransmittingLocked && inChannel
+        let transmitting = privateQuestionID == nil && isEffectivelyTransmittingLocked && inChannel
 
         // Local monitor at CAPTURE time — it must stay live even when the
         // transmit below is voice-sync-delayed. Feed the processed mic audio
@@ -1487,6 +1487,7 @@ extension TeamTalkConnectionController {
     /// genuinely wedged SDK from turning into a restart loop.
     func noteVoiceInsertOutcomeLocked(accepted: Bool, chunk: AdvancedMicrophoneAudioChunk) {
         if accepted {
+            audioBlockPump.recapInput.offer(0, chunk.samples, Int(chunk.channels), Int(chunk.sampleRate))
             // A block getting through is the only proof a restart worked, so it is
             // what clears the attempt count — not `resetVoiceInsertFailureTracking`,
             // which also runs just before each attempt and would reset the budget it

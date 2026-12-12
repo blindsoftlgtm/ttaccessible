@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>LSMinimumSystemVersion</key>
+	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Transcribe channel voices and spoken recap questions on this Mac when you choose to.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Use headphone motion to keep TeamTalk voices in place as you turn your head.</string>
 	<key>CFBundleDevelopmentRegion</key>

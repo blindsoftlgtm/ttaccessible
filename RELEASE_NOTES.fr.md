@@ -1,3 +1,26 @@
+## TTAccessible 2.0 bêta 1 (version 67) — 12 décembre 2026
+
+**Fin de la prise en charge de macOS 12 Monterey. Cette bêta exige macOS 13 Ventura ou ultérieur.** Sur Monterey, conservez [TTAccessible 1.13.0](https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v1.13.0). La mise à jour exclut Monterey. Si vous copiez l’application manuellement, macOS en bloque le lancement normal et affiche son avertissement de compatibilité.
+
+Les résumés nécessitent macOS 26 ou ultérieur, un Mac compatible avec Apple Intelligence et son modèle local activé et disponible. Les fonctions vocales nécessitent aussi la reconnaissance locale pour la langue du Mac. Les commandes et annonces de cette bêta sont en anglais.
+
+### Résumer une conversation
+
+- Dans un canal, ouvrez Conversation Recaps avec Option + Maj + Commande + R. Choisissez les messages du canal, la voix ou les deux. Obtenez l’accord de toutes les personnes avant de commencer.
+- Notify channel and start publie votre nom et les fonctions choisies. TTAccessible attend la confirmation du serveur. Une nouvelle arrivée suspend la collecte pendant l’envoi d’une nouvelle annonce. Sans confirmation, la collecte reste désactivée.
+- Le texte remonte à votre arrivée dans le canal. La transcription commence après confirmation. Elle couvre les voix reçues et celle que vous transmettez. Elle exclut les messages privés, les flux multimédias et le retour du micro. Elle est désactivée dans les canaux interdisant l’enregistrement.
+- Fermer la fenêtre ne suffit pas pour arrêter la collecte. Stop recaps l’arrête et envoie une annonce. Une déconnexion imprévue peut empêcher cette annonce. Le changement de canal efface la conversation en cours.
+
+### Écoute, questions et partage
+
+- Résumez toute la conversation ou cochez des extraits dans Conversation. Vérifiez les propos et les noms avant de partager le résultat. La transcription peut manquer des mots.
+- Dans Ask about this recap, saisissez une question ou coupez le micro TeamTalk et arrêtez la diffusion avant de choisir Speak question. Dictez avec le micro par défaut pendant 30 secondes au maximum, puis choisissez Finish speaking. Relisez le texte et choisissez Ask.
+- Choisissez une voix disponible dans macOS et utilisez Read aloud ou Stop reading. Certaines voix Siri restent indisponibles.
+- Enregistrez le résumé et vos notes dans ce profil. Le menu View permet de retrouver, interroger ou supprimer ces résumés. Les enregistrements audio et transcriptions complètes ne sont pas conservés par cette fonction.
+- Prepare channel post ouvre un aperçu modifiable. Seul le contenu confirmé est envoyé. Les notes et questions sont privées sauf si vous les ajoutez au message.
+
+Activez les versions bêta ou téléchargez ttaccessible-2.0.0-beta.1-67.zip. La signature Sparkle protège l’archive. Cette application signée ad hoc ne bénéficie pas de la notarisation Apple. macOS peut bloquer le lancement ou redemander des autorisations.
+
 ## TTAccessible 1.13.0 (version 66) — 11 décembre 2026
 
 Cette version stable du dépôt blindsoftlgtm fonctionne sur Mac Intel et Apple silicon à partir de macOS 12.

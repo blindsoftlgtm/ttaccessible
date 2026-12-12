@@ -34,6 +34,7 @@
 import Foundation
 
 final class AudioBlockPump {
+    let recapInput = RecapAudioInput()
 
     /// What the local-media (our OWN broadcast) subscription is for. Voice
     /// sync needs the blocks drained for latency measurement even when the
@@ -195,6 +196,9 @@ final class AudioBlockPump {
                     // consumes it asynchronously on its own queue.
                     let samplePtr = rawAudio.assumingMemoryBound(to: Int16.self)
                     let pcm = Array(UnsafeBufferPointer(start: samplePtr, count: frames * channels))
+                    if bus == .voice {
+                        recapInput.offer(userID, pcm, channels, sampleRate)
+                    }
                     engine.enqueueUser(
                         engineKey,
                         pcm: pcm,

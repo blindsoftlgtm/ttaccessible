@@ -53,6 +53,7 @@ extension ConnectedServerViewController {
             window: window
         ) { [weak self] result, joinChannel in
             guard let self else { return }
+            if joinChannel { RecapStore.shared.stopIfRunning() }
             self.connectionController.createChannel(
                 parentID: parentID,
                 properties: result,
@@ -534,6 +535,7 @@ extension ConnectedServerViewController {
             return
         }
 
+        RecapStore.shared.stopIfRunning()
         connectionController.leaveCurrentChannel { [weak self] result in
             guard let self else {
                 return
@@ -549,6 +551,7 @@ extension ConnectedServerViewController {
     }
 
     func joinChannel(_ channel: ConnectedServerChannel, password: String) {
+        RecapStore.shared.stopIfRunning()
         connectionController.joinChannel(id: channel.id, password: password) { [weak self] result in
             guard let self else {
                 return

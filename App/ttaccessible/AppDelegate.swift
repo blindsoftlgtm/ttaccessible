@@ -75,6 +75,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var savedServersWindowController: SavedServersWindowController?
     private var privateMessagesWindowController: PrivateMessagesWindowController?
     private var channelFilesWindowController: ChannelFilesWindowController?
+    private var recapWindowController: NSWindowController?
     private var statsWindowController: NSWindowController?
     private weak var statsViewController: StatsViewController?
     private var preferencesWindowController: PreferencesWindowController?
@@ -784,6 +785,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         ProfileInstanceLock.release(for: ProfileContext.current)
+        RecapStore.shared.stopIfRunning()
         connectionController.disconnectSynchronously()
         // The TeamTalk SDK's internal reactor thread sometimes outlives
         // TT_CloseTeamTalk and crashes when exit()'s static destructors race
@@ -798,6 +800,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return .terminateCancel
         }
 
+        RecapStore.shared.stopIfRunning()
         connectionController.disconnectSynchronously()
         return .terminateNow
     }
@@ -1958,6 +1961,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         announceWithVoiceOver(message)
     }
 
+    func showRecaps() {
+        if recapWindowController == nil { recapWindowController = makeRecapWindow() }
+        recapWindowController?.showWindow(nil)
+        recapWindowController?.window?.makeKeyAndOrderFront(nil)
+    }
+
     func toggleHearMyself() {
         guard menuState.mode == .connectedServer else { return }
         connectionController.toggleHearMyself { [weak self] enabled in
@@ -2428,6 +2437,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
 
+        RecapStore.shared.stopIfRunning()
         connectionController.disconnect()
     }
 
@@ -2577,6 +2587,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             alert.addButton(withTitle: L10n.text("ttFile.alert.connected.cancel"))
             guard alert.runModal() == .alertFirstButtonReturn else { return }
             guard confirmSavePendingUnsavedServerIfNeeded() else { return }
+            RecapStore.shared.stopIfRunning()
             connectionController.disconnectSynchronously()
         }
 
@@ -2758,6 +2769,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 guard confirmSavePendingUnsavedServerIfNeeded() else {
                     return
                 }
+                RecapStore.shared.stopIfRunning()
                 connectionController.disconnectSynchronously()
                 proceed()
                 return
@@ -2956,6 +2968,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 extension AppDelegate: TeamTalkConnectionControllerDelegate {
     func teamTalkConnectionController(_ controller: TeamTalkConnectionController, didUpdateSession session: ConnectedServerSession) {
+        RecapStore.shared.update(session, controller: controller)
         let previousHistory = session.sessionHistory.count < lastObservedSessionHistory.count
             ? []
             : lastObservedSessionHistory

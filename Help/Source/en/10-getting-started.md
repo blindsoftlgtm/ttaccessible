@@ -5,7 +5,7 @@ keywords: install, first launch, language, microphone permission, update, Sparkl
 anchor: getting-started
 ---
 
-You can install tt-Accessible on any Mac running macOS 12 (Monterey) or later. To talk with other
+You can install tt-Accessible on any Mac running macOS 13 (Ventura) or later. To talk with other
 people you also need a microphone and the details of a TeamTalk 5 server — or a `.tt` file or
 `tt://` link that someone sent you. You can listen without a microphone.
 

@@ -937,6 +937,7 @@ extension TeamTalkConnectionController {
                 return
             }
 
+            recapEventLocked(message, instance: instance)
             switch message.nClientEvent {
             case CLIENTEVENT_CMD_PROCESSING:
                 runPendingLoginJoinIfCompletedLocked(message: message, instance: instance)
@@ -1248,6 +1249,7 @@ extension TeamTalkConnectionController {
     }
 
     func destroyLocked() {
+        resetRecapsLocked()
         stopPollingLocked()
         // Channel IDs only mean anything for a live connection.
         clearSavedChannelPasswordIDs()
@@ -1496,6 +1498,7 @@ extension TeamTalkConnectionController {
                 continue
             }
 
+            recapEventLocked(message, instance: instance)
             switch message.nClientEvent {
             case CLIENTEVENT_CMD_PROCESSING:
                 runPendingLoginJoinIfCompletedLocked(message: message, instance: instance)

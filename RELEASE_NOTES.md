@@ -1,3 +1,33 @@
+## TTAccessible 2.0 beta 1 (build 67) — 12 December 2026
+
+**Support for macOS 12 Monterey has ended. This beta requires macOS 13 Ventura or later.** If you use Monterey, stay on [TTAccessible 1.13.0](https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v1.13.0). The updater excludes Monterey from this beta. If you manually copy the app onto a Monterey Mac, macOS blocks normal launch and displays its compatibility alert.
+
+**Conversation Recaps requires macOS 26 or later on an Apple Intelligence-capable Mac with Apple Intelligence enabled and the on-device model ready.** The rest of TTAccessible remains available on supported Intel and Apple silicon Macs. Speech features also require an available on-device speech recogniser for your Mac’s current locale.
+
+### Start a recap
+
+- Join a channel, then open Shortcuts → Conversation Recaps or press **Option–Shift–Command–R**. Choose channel chat, voice, or both.
+- Get everyone’s consent before starting. **Notify channel and start** posts a message identifying you and the selected features. Capture waits for server confirmation. When a new listener joins, capture pauses for another notice. If the notice fails, recaps stay off.
+- Chat covers channel messages from the current visit. Voice begins after confirmation and includes incoming speakers and your transmitted voice. Earlier speech cannot be recovered. Private messages, media streams and microphone preview audio are excluded.
+- Voice transcription is disabled in channels marked as prohibiting recording. Speech recognition may miss words, especially during overlapping speech. The beta warns if it falls behind.
+- Closing the window leaves the channel recap active. Use **Stop recaps** to stop collecting and send a stop notice. An unexpected disconnect can prevent delivery of that notice. Changing channels clears the current conversation.
+
+### Read, listen and ask
+
+- Choose **Summarise conversation** for a detailed overview of topics, decisions, commitments and open questions. For a narrower recap, select messages in the Conversation tab.
+- **Ask about this recap** accepts typed questions and follow-ups. To dictate, mute your TeamTalk mic, stop streaming and choose **Speak question**. Use the Mac’s default microphone for up to 30 seconds. Choose **Finish speaking**, check the text, then choose **Ask**.
+- Choose a reading voice from those macOS exposes to apps. **Read aloud** reads the recap or question exchanges. **Stop reading** interrupts playback. Some Siri voices are unavailable to third-party apps. Use headphones to avoid sending playback through a live microphone.
+- Save a recap with private notes to this profile on your Mac. Reopen it from the View menu, ask questions about the saved summary or delete it. Saved recaps contain the summary and notes. Recaps does not save raw audio or the full transcript. Add a question exchange to the notes explicitly to keep it.
+
+### Share deliberately
+
+- Choose **Prepare channel post** to copy the current summary into an editable preview. Review the destination and text before confirming. Only the preview is posted. Private questions and notes stay out unless you copy them in.
+- A recap can be inaccurate. Check names, decisions and quotations against the original conversation before sharing. Saved recaps from earlier sessions cannot be posted directly.
+
+### Installation and beta limitations
+
+Enable **Include beta versions** in this fork’s update preferences or download **ttaccessible-2.0.0-beta.1-67.zip** under Assets. Source archives contain code only. The beta uses English recap controls and notices. The update ZIP is signed for Sparkle. The app is ad hoc signed and has not been notarised by Apple. macOS may block manual launch or request microphone and speech permissions again.
+
 ## TTAccessible 1.13.0 (build 66) — 11 December 2026
 
 This stable release of the blindsoftlgtm fork brings together the changes since 1.12.0. It runs on Apple silicon and Intel Macs with macOS 12 or later. Head tracking requires macOS 14 or later and compatible headphones.

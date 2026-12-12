@@ -28,13 +28,14 @@ The official TeamTalk Qt client on Mac has significant accessibility issues — 
 - **Three sound packs** — Default, Majorly-G, Old
 - **Auto-reconnect** — with last channel rejoin
 - **.tt file import/export** — and tt:// link support
-- **Automatic updates** — signed and notarized releases delivered in-app via [Sparkle](https://sparkle-project.org)
+- **Automatic updates** — signed update archives delivered in-app via [Sparkle](https://sparkle-project.org)
 - **English, French, Turkish and Russian localization** — follows the system language, or force one in Preferences
 - **In-app feedback** — report a problem, with diagnostics and logs attached, without a GitHub account
 
 ## Requirements
 
-- **macOS 12.0 (Monterey)** or later
+- **macOS 13 Ventura or later** for TTAccessible 2.0. Support for macOS 12 Monterey ended with [1.13.0](https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v1.13.0).
+- **Conversation Recaps** requires macOS 26 or later on a supported Mac with Apple Intelligence enabled. Open Shortcuts → Conversation Recaps with Option–Shift–Command–R. See [the beta notes](RELEASE_NOTES.md) for privacy and speech requirements.
 - **Universal binary** — works on both Apple Silicon and Intel Macs
 - Echo cancellation with speaker tap requires **macOS 14.2+** (falls back to SDK-only reference on older systems)
 

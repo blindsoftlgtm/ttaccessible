@@ -332,6 +332,8 @@ final class TeamTalkConnectionController {
     /// Dedicated drainer for per-user audio blocks, decoupled from the message
     /// loop so a slow tick (heavy publish in a crowded channel) can never starve
     /// the mix sources. See AudioBlockPump.
+    var privateQuestionID: UUID?
+    var recapDeliveries: [UUID: RecapDelivery] = [:]
     let audioBlockPump = AudioBlockPump()
     /// Voice↔stream sync (always on while a live-capture media stream runs):
     /// measures the media path's sender-side latency from our own stream's
