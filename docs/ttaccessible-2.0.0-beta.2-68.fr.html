@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ttaccessible-2.0.0-beta.2-68.fr</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #1d1d1f;
+  --muted: #6e6e73;
+  --code-bg: #f5f5f7;
+  --link: #0066cc;
+  --link-hover: #0040a0;
+  --rule: #e5e5ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1e1e;
+    --fg: #ececec;
+    --muted: #a0a0a0;
+    --code-bg: #2d2d2d;
+    --link: #4eaaff;
+    --link-hover: #82c4ff;
+    --rule: #3a3a3a;
+  }
+}
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+  padding: 1rem 1.25rem 1.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3, h4 {
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 1.4em 0 0.5em;
+}
+h1 { font-size: 1.35rem; }
+h2 { font-size: 1.15rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.2em; }
+h3 { font-size: 1.02rem; }
+h4 { font-size: 0.95rem; color: var(--muted); }
+p { margin: 0.6em 0; }
+ul, ol { padding-left: 1.4em; margin: 0.6em 0; }
+li { margin: 0.25em 0; }
+li > p { margin: 0.3em 0; }
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus { color: var(--link-hover); text-decoration: underline; }
+code {
+  background: var(--code-bg);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+}
+pre {
+  background: var(--code-bg);
+  padding: 0.75em 1em;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.88em;
+  line-height: 1.45;
+}
+pre code { background: transparent; padding: 0; border-radius: 0; }
+blockquote {
+  border-left: 3px solid var(--rule);
+  margin: 0.8em 0;
+  padding: 0.1em 0 0.1em 1em;
+  color: var(--muted);
+}
+hr { border: 0; border-top: 1px solid var(--rule); margin: 1.5em 0; }
+strong { font-weight: 600; }
+</style>
+</head>
+<body>
+<h2
+id="ttaccessible-20-bêta-2-version-68--12-décembre-2026">TTAccessible
+2.0 bêta 2 (version 68) — 12 décembre 2026</h2>
+<p><strong>macOS 13 Ventura ou ultérieur est requis sur Intel et Apple
+silicon.</strong> Sous Monterey, conservez la <a
+href="https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v1.13.0">version
+1.13.0</a>.</p>
+<h3 id="installer-des-extensions-teamtalk">Installer des extensions
+TeamTalk</h3>
+<ul>
+<li>Choisissez <strong>TTAccessible → Installer une extension</strong>,
+puis <strong>Depuis un fichier</strong> pour un fichier .ttx local ou
+<strong>Depuis un lien</strong> pour un téléchargement HTTPS
+direct.</li>
+<li><strong>Depuis une source</strong> propose par défaut <a
+href="https://github.com/blindsoftlgtm/TTAccessible-Extensions">TTAccessible
+Extensions</a> à chaque ouverture. Choisissez Télécharger ou saisissez
+l’adresse d’un autre dépôt GitHub public.</li>
+<li>Sélectionnez le fichier et la version. Seuls les fichiers .ttx
+joints aux versions publiées hors préversions apparaissent. Un message
+indique si aucune extension ne convient.</li>
+<li>Vérifiez les actions avant l’installation ou le remplacement d’une
+extension du même nom. Le menu <strong>Extensions</strong> permet de
+lancer un outil ou de le supprimer. Choisissez des auteurs de
+confiance.</li>
+</ul>
+<h3 id="fonctions-disponibles">Fonctions disponibles</h3>
+<ul>
+<li>Accédez aux comptes, aux bannissements et aux propriétés du serveur
+selon vos droits. Les résumés de conversation restent intégrés et
+accessibles avec Option–Maj–Commande–R.</li>
+<li>Les outils Apple Intelligence traitent le texte que vous saisissez
+et affichent le résultat dans leur fenêtre. Les extensions ne peuvent ni
+lire automatiquement les messages, le son du microphone ou les
+identifiants, ni publier de messages.</li>
+<li>Ces outils et les résumés nécessitent macOS 26 ou ultérieur, un Mac
+compatible et un modèle local disponible. Vérifiez le résultat avant de
+le partager.</li>
+</ul>
+<h3 id="créer-et-publier-un-outil">Créer et publier un outil</h3>
+<p>Le <a
+href="https://github.com/blindsoftlgtm/TTAccessible-Extensions#readme">guide
+du SDK Python</a> et l’aide Mac proposent des exemples de code. Python
+sert à créer le fichier. L’application lit les données sans exécuter
+Python. Pour distribuer votre outil via Depuis une source, joignez le
+fichier .ttx à une version publiée dans votre dépôt GitHub public.</p>
+<h3 id="installation">Installation</h3>
+<p>L’application est signée localement sans notarisation Apple. macOS
+peut bloquer le lancement manuel ou redemander les autorisations du
+microphone et de la reconnaissance vocale.</p>
+</body>
+</html>
