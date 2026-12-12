@@ -194,11 +194,14 @@ if [[ $NOTARIZE -eq 1 ]]; then
         --link "https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v${VERSION}" \
         -o "$DOCS_DIR/fork-appcast.xml"
 
-    # generate_appcast emits the unsuffixed (English) <sparkle:releaseNotesLink>
-    # WITHOUT an xml:lang. When a localized (fr) sibling is present Sparkle warns
-    # "one of them does not have xml:lang specified". Tag the untagged English
-    # links explicitly as xml:lang="en" to silence it.
-    sed -i '' 's#<sparkle:releaseNotesLink>#<sparkle:releaseNotesLink xml:lang="en">#g' "$DOCS_DIR/fork-appcast.xml"
+    # A linked file takes precedence over an inline description. Raw GitHub
+    # serves HTML as text/plain, which makes VoiceOver read the markup.
+    NOTES_HTML=("$DOCS_DIR/${ZIP_BASENAME}.html")
+    if [[ -f "$DOCS_DIR/${ZIP_BASENAME}.fr.html" ]]; then
+        NOTES_HTML+=("$DOCS_DIR/${ZIP_BASENAME}.fr.html")
+    fi
+    python3 "$(dirname "$0")/scripts/embed-update-notes.py" \
+        "$DOCS_DIR/fork-appcast.xml" "$BUILD" "${NOTES_HTML[@]}"
 
     rm -rf "$APPCAST_STAGING"
     echo "✓ docs/fork-appcast.xml généré"
