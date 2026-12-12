@@ -1350,3 +1350,24 @@
 "preferences.audio.tracking.denied" = "Autorisez le mouvement dans Confidentialité et sécurité.";
 "preferences.audio.tracking.centre" = "Recentrer les voix";
 "preferences.audio.tracking.on" = "Suivi de la tête activé.";
+
+/* TeamTalk Extensions */
+"ttx.menu" = "Extensions";
+"ttx.open" = "Installer une extension";
+"ttx.install" = "Installer";
+"ttx.replace" = "Remplacer l’extension";
+"ttx.cancel" = "Annuler";
+"ttx.remove" = "Supprimer l’extension";
+"ttx.accounts" = "Comptes utilisateurs";
+"ttx.bans" = "Utilisateurs bannis";
+"ttx.properties" = "Propriétés du serveur";
+"ttx.recaps" = "Résumés de conversation";
+"ttx.intelligence" = "Apple Intelligence";
+"ttx.input" = "Texte privé pour Apple Intelligence";
+"ttx.run" = "Exécuter sur ce Mac";
+"ttx.file" = "Depuis un fichier…";
+"ttx.link" = "Depuis un lien…";
+"ttx.source" = "Depuis une source…";
+"ttx.fetch" = "Télécharger";
+"ttx.choose" = "Choisir une extension";
+"ttx.review" = "Examiner";

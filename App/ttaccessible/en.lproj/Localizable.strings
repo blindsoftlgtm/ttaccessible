@@ -1352,3 +1352,24 @@
 "preferences.audio.tracking.denied" = "Allow Motion & Fitness in Privacy & Security to track head turns.";
 "preferences.audio.tracking.centre" = "Recentre voices";
 "preferences.audio.tracking.on" = "Voice head tracking on.";
+
+/* TeamTalk Extensions */
+"ttx.menu" = "Extensions";
+"ttx.open" = "Install Extension";
+"ttx.install" = "Install";
+"ttx.replace" = "Replace Extension";
+"ttx.cancel" = "Cancel";
+"ttx.remove" = "Remove Extension";
+"ttx.accounts" = "User Accounts";
+"ttx.bans" = "Banned Users";
+"ttx.properties" = "Server Properties";
+"ttx.recaps" = "Conversation Recaps";
+"ttx.intelligence" = "Apple Intelligence";
+"ttx.input" = "Private text for Apple Intelligence";
+"ttx.run" = "Run on This Mac";
+"ttx.file" = "From a File…";
+"ttx.link" = "From a Link…";
+"ttx.source" = "From a Source…";
+"ttx.fetch" = "Download";
+"ttx.choose" = "Choose an extension";
+"ttx.review" = "Review";

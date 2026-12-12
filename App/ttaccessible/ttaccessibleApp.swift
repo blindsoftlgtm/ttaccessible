@@ -411,6 +411,8 @@ struct ttaccessibleApp: App {
                 }
             }
 
+            ExtensionCommands(delegate: appDelegate, state: menuState)
+
             CommandMenu(L10n.text("shortcuts.menu.title")) {
                 Button("Conversation Recaps…") { appDelegate.showRecaps() }
                     .keyboardShortcut("r", modifiers: [.command, .option, .shift])

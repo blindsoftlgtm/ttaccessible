@@ -1,0 +1,49 @@
+[
+  {
+    "format": 1,
+    "name": "Discussion Assistant",
+    "tools": [
+      {
+        "title": "Open conversation history",
+        "action": "recaps"
+      },
+      {
+        "title": "List decisions",
+        "action": "intelligence",
+        "prompt": "Extract decisions and action items from the supplied text. Include owners only where stated."
+      },
+      {
+        "title": "Plain language",
+        "action": "intelligence",
+        "prompt": "Rewrite the supplied text in plain language using short sentences. Keep technical names intact."
+      }
+    ]
+  },
+  {
+    "format": 1,
+    "name": "Moderator Toolkit",
+    "tools": [
+      {
+        "title": "Review accounts",
+        "action": "accounts"
+      },
+      {
+        "title": "Review bans",
+        "action": "bans"
+      },
+      {
+        "title": "Inspect server",
+        "action": "properties"
+      },
+      {
+        "title": "Review discussion",
+        "action": "recaps"
+      },
+      {
+        "title": "Draft announcement",
+        "action": "intelligence",
+        "prompt": "Turn the supplied notes into a short, clear channel announcement. Preserve dates and names. Do not invent details."
+      }
+    ]
+  }
+]
