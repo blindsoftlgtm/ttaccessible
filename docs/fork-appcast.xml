@@ -5,6 +5,28 @@
         <link>https://github.com/blindsoftlgtm/ttaccessible/releases</link>
         <description>Signed updates for the blindsoftlgtm fork.</description>
         <item>
+            <title>2.0.0-beta.1</title>
+            <pubDate>Sat, 12 Dec 2026 10:11:42 +0000</pubDate>
+            <link>https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v2.0.0-beta.1</link>
+            <sparkle:channel>beta</sparkle:channel>
+            <sparkle:version>67</sparkle:version>
+            <sparkle:shortVersionString>2.0.0-beta.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h2>TTAccessible 2.0 beta 1 (build 67) — 12 December 2026</h2>
+<p><strong>Support for macOS 12 Monterey has ended. This beta requires macOS 13 Ventura or later.</strong> If you use Monterey, stay on <a href="https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v1.13.0">TTAccessible 1.13.0</a>. The updater excludes Monterey from this beta. If you manually copy the app onto a Monterey Mac, macOS blocks normal launch and displays its compatibility alert.</p>
+<p><strong>Conversation Recaps requires macOS 26 or later on an Apple Intelligence-capable Mac with Apple Intelligence enabled and the on-device model ready.</strong> The rest of TTAccessible remains available on supported Intel and Apple silicon Macs. Speech features also require an available on-device speech recogniser for your Mac’s current locale.</p>
+<h3>Start a recap</h3>
+<ul><li>Join a channel, then open Shortcuts → Conversation Recaps or press <strong>Option–Shift–Command–R</strong>. Choose channel chat, voice, or both.</li><li>Get everyone’s consent before starting. <strong>Notify channel and start</strong> posts a message identifying you and the selected features. Capture waits for server confirmation. When a new listener joins, capture pauses for another notice. If the notice fails, recaps stay off.</li><li>Chat covers channel messages from the current visit. Voice begins after confirmation and includes incoming speakers and your transmitted voice. Earlier speech cannot be recovered. Private messages, media streams and microphone preview audio are excluded.</li><li>Voice transcription is disabled in channels marked as prohibiting recording. Speech recognition may miss words, especially during overlapping speech. The beta warns if it falls behind.</li><li>Closing the window leaves the channel recap active. Use <strong>Stop recaps</strong> to stop collecting and send a stop notice. An unexpected disconnect can prevent delivery of that notice. Changing channels clears the current conversation.</li></ul>
+<h3>Read, listen and ask</h3>
+<ul><li>Choose <strong>Summarise conversation</strong> for a detailed overview of topics, decisions, commitments and open questions. For a narrower recap, select messages in the Conversation tab.</li><li><strong>Ask about this recap</strong> accepts typed questions and follow-ups. To dictate, mute your TeamTalk mic, stop streaming and choose <strong>Speak question</strong>. Use the Mac’s default microphone for up to 30 seconds. Choose <strong>Finish speaking</strong>, check the text, then choose <strong>Ask</strong>.</li><li>Choose a reading voice from those macOS exposes to apps. <strong>Read aloud</strong> reads the recap or question exchanges. <strong>Stop reading</strong> interrupts playback. Some Siri voices are unavailable to third-party apps. Use headphones to avoid sending playback through a live microphone.</li><li>Save a recap with private notes to this profile on your Mac. Reopen it from the View menu, ask questions about the saved summary or delete it. Saved recaps contain the summary and notes. Recaps does not save raw audio or the full transcript. Add a question exchange to the notes explicitly to keep it.</li></ul>
+<h3>Share deliberately</h3>
+<ul><li>Choose <strong>Prepare channel post</strong> to copy the current summary into an editable preview. Review the destination and text before confirming. Only the preview is posted. Private questions and notes stay out unless you copy them in.</li><li>A recap can be inaccurate. Check names, decisions and quotations against the original conversation before sharing. Saved recaps from earlier sessions cannot be posted directly.</li></ul>
+<h3>Installation and beta limitations</h3>
+<p>Enable <strong>Include beta versions</strong> in this fork’s update preferences or download <strong>ttaccessible-2.0.0-beta.1-67.zip</strong> under Assets. Source archives contain code only. The beta uses English recap controls and notices. The update ZIP is signed for Sparkle. The app is ad hoc signed and has not been notarised by Apple. macOS may block manual launch or request microphone and speech permissions again.</p>]]></description>
+            <sparkle:releaseNotesLink xml:lang="fr">https://raw.githubusercontent.com/blindsoftlgtm/ttaccessible/main/docs/ttaccessible-2.0.0-beta.1-67.fr.html</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/blindsoftlgtm/ttaccessible/releases/download/v2.0.0-beta.1/ttaccessible-2.0.0-beta.1-67.zip" length="70702433" type="application/octet-stream" sparkle:edSignature="wQ8Ia9g1PP0PzeuJSUpyr3SgIjMv191PzDS2Z4bhUdQTgaaS0E9JvqnMTdmx5GM8/fjBadOTVzQhiirP5yp1Ag=="/>
+        </item>
+        <item>
             <title>1.13.0</title>
             <pubDate>Fri, 11 Dec 2026 23:16:56 +0000</pubDate>
             <link>https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v1.13.0</link>
