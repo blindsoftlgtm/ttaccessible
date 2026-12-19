@@ -8,6 +8,14 @@
 - At centre, stereo channels stay separate. At either extreme, both channels are combined on the chosen side. Whole-computer audio also has these controls and still blocks additional sources.
 - **Reset This Source** restores only that input. **Done** keeps the settings until the broadcast ends. The mixer does not change your saved settings for other listeners or apply to file and URL streams.
 
+### Whole-Mac audio
+
+- All audio from this Mac now buffers 120 ms of incoming sound before mixing to absorb uneven delivery. This adds a small delay. Other source-only mixes retain their original timing.
+- On the Core Audio process tap path, loud overlapping sounds are limited before integer conversion to reduce clipping. When you stop, the audio log reports how much peak reduction occurred. It does not store the audio.
+- Tested with simulated delays and stereo peaks. Live listener testing is still needed.
+
+Requires macOS 13 or later. Signed for Sparkle updates. The app is ad hoc signed and has not been notarised by Apple. macOS may block manual launch.
+
 ## TTAccessible 2.0 beta 3 (build 69)
 
 ### Streaming options

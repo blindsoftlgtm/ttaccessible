@@ -342,7 +342,7 @@ final class AudioDeviceStreamSource {
         let backend = try makeBackend()
         // The mix sits between capture and this ring, where the voice-sync measurement
         // can't see it.
-        syncClock.setAddedLatency(backend is MixingCaptureBackend ? MixingCaptureBackend.addedLatencySeconds : 0)
+        syncClock.setAddedLatency((backend as? MixingCaptureBackend)?.addedLatencySeconds ?? 0)
         let port = try startServer()
         do {
             try backend.start()
@@ -400,7 +400,7 @@ final class AudioDeviceStreamSource {
                                               suppressDeviceChanges: suppressDeviceChanges)
                 return MixingCaptureBackend.Part(backend: backend, ring: partRing, name: part.displayName)
             }
-            return MixingCaptureBackend(parts: mixedParts, output: ring)
+            return MixingCaptureBackend(parts: mixedParts, output: ring, systemAudio: spec.containsSystemAudio)
         }
     }
 

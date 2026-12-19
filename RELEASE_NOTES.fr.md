@@ -8,6 +8,14 @@
 - Le centre conserve la stéréo. Aux extrémités, les deux canaux sont réunis du côté choisi. Le son de tout le Mac dispose aussi de ces réglages et bloque toujours l’ajout de sources.
 - **Réinitialiser cette source** ne modifie que la source choisie. **Terminé** conserve les réglages jusqu’à la fin de la diffusion. Ces réglages ne concernent pas les fichiers et les adresses.
 
+### Son de tout le Mac
+
+- Le mixeur garde 120 ms de son en mémoire pour absorber les irrégularités de capture du son de tout le Mac. Cela ajoute un léger délai. Les autres mixages conservent leur temporisation.
+- Avec la capture Core Audio par tap, le limiteur réduit les crêtes avant la conversion en nombres entiers. À l’arrêt, le journal indique la réduction appliquée sans enregistrer le son.
+- Les essais ont simulé des retards et des crêtes stéréo. Un essai en direct reste nécessaire.
+
+Nécessite macOS 13 ou ultérieur. Mise à jour signée pour Sparkle. L’application utilise une signature ad hoc sans notarisation Apple. macOS peut bloquer le lancement manuel.
+
 ## TTAccessible 2.0 bêta 3 (version 69)
 
 ### Options de diffusion

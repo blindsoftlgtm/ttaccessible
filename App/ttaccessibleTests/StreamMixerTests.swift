@@ -180,6 +180,34 @@ final class StreamMixerTests: XCTestCase {
         XCTAssertEqual(DeviceStreamCaptureSpec.independentMix([a,.systemAudio()]), .systemAudio())
     }
 
+    func testSystemAudioAbsorbsLateBlocks() {
+        let input = FakeInput()
+        let mixer = StreamMixer(inputs: [input], systemAudio: true)
+        let out = run(mixer, beats: 100) { tick in
+            if (30..<39).contains(tick) { return }
+            input.append(frames: tick == 39 ? self.beat * 10 : self.beat) { _ in 1200 }
+        }
+        XCTAssertTrue(out.dropFirst(15 * beat).allSatisfy { $0 == 1200 })
+        XCTAssertEqual(mixer.stats(ofSource: 0).underruns, 0)
+        XCTAssertEqual(mixer.stats(ofSource: 0).skips, 0)
+    }
+
+    func testWholeMacPeaksPreserveStereoRatioBeforeConversion() {
+        let converter = SystemAudioConverter(capacity: 512, rate: 48000)
+        var output = [Int16](repeating: 0, count: 1024)
+        let input = Array(repeating: [Float(2), Float(-1)], count: 512).flatMap { $0 }
+        input.withUnsafeBufferPointer {
+            converter.convert($0.baseAddress!, frames: 512, channels: 2, muted: false, into: &output)
+        }
+        XCTAssertGreaterThan(output[1000], 30000)
+        XCTAssertLessThan(output[1000], 32767)
+        XCTAssertEqual(Int(output[1000]), -2 * Int(output[1001]), accuracy: 2)
+        input.withUnsafeBufferPointer {
+            converter.convert($0.baseAddress!, frames: 512, channels: 2, muted: true, into: &output)
+        }
+        XCTAssertTrue(output.allSatisfy { $0 == 0 })
+    }
+
     func testSourcesAddUp() {
         let a = FakeInput(), b = FakeInput()
         let mixer = StreamMixer(inputs: [a, b])

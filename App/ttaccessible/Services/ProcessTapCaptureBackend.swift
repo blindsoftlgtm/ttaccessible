@@ -63,6 +63,7 @@ final class ProcessTapCaptureBackend: DeviceStreamCaptureBackend {
     private var capturedChannels: Int = 2
     // Pre-allocated conversion scratch (Float32 → Int16 stereo → 48 kHz),
     // sized generously up front so the IO thread never allocates.
+    private var systemConverter: SystemAudioConverter?
     private var stereoScratch = [Int16]()
     private var resampleScratch = [Int16]()
     private static let maxFramesPerSlice = 16_384
@@ -250,6 +251,11 @@ final class ProcessTapCaptureBackend: DeviceStreamCaptureBackend {
             started = false
             removeProcessListListenerLocked()
             teardownCaptureLocked()
+            if let systemConverter {
+                let stats = systemConverter.limiter.takeDiagnostics()
+                AudioLogger.log("system mix: peak protection reduced %.0fms, lowest gain %.3f",
+                                Double(stats.framesReduced) * 1000 / capturedSampleRate, Double(stats.deepestGain))
+            }
             AudioLogger.log("process tap: stopped for %@", selection.displayName)
         }
     }
@@ -435,6 +441,9 @@ final class ProcessTapCaptureBackend: DeviceStreamCaptureBackend {
         }
         AudioLogger.log("process tap: capture format rate=%.0f channels=%d", capturedSampleRate, capturedChannels)
 
+        systemConverter = selection.capturesEntireSystem
+            ? SystemAudioConverter(capacity: Self.maxFramesPerSlice, rate: capturedSampleRate) : nil
+
         // 3. IO proc on the aggregate device.
         let selfPtr = Unmanaged.passUnretained(self).toOpaque()
         status = AudioDeviceCreateIOProcID(aggregateDeviceID, processStreamTapIOProc, selfPtr, &ioProcID)
@@ -576,7 +585,9 @@ final class ProcessTapCaptureBackend: DeviceStreamCaptureBackend {
         guard frames > 0, frames * 2 <= stereoScratch.count else { return }
 
         let floatPtr = data.assumingMemoryBound(to: Float.self)
-        if channels == 1 {
+        if let systemConverter {
+            systemConverter.convert(floatPtr, frames: frames, channels: channels, muted: isMuted, into: &stereoScratch)
+        } else if channels == 1 {
             for frame in 0..<frames {
                 let clamped = max(-1.0, min(1.0, floatPtr[frame]))
                 let sample = Int16(clamped * 32767)
@@ -639,4 +650,30 @@ private func processStreamTapIOProc(
     let backend = Unmanaged<ProcessTapCaptureBackend>.fromOpaque(clientData).takeUnretainedValue()
     backend.handleIOProc(inInputData)
     return noErr
+}
+
+// Keep the system mix in floating point until its peaks have been limited.
+// Scratch and lookahead are allocated once, before the audio callback starts.
+final class SystemAudioConverter {
+    private var scratch: [Float]
+    fileprivate let limiter: PeakLimiter
+
+    init(capacity: Int, rate: Double) {
+        scratch = Array(repeating: 0, count: capacity * 2)
+        limiter = PeakLimiter(channels: 2, sampleRate: rate)
+    }
+
+    func convert(_ input: UnsafePointer<Float>, frames: Int, channels: Int,
+                 muted: Bool, into output: inout [Int16]) {
+        for frame in 0..<frames {
+            let left = input[frame * channels]
+            let right = input[frame * channels + (channels > 1 ? 1 : 0)]
+            scratch[2 * frame] = !muted && left.isFinite ? min(32, max(-32, left)) * 32767 : 0
+            scratch[2 * frame + 1] = !muted && right.isFinite ? min(32, max(-32, right)) * 32767 : 0
+        }
+        limiter.process(&scratch, frames: frames)
+        for i in 0..<(frames * 2) {
+            output[i] = muted ? 0 : Int16(min(32767, max(-32767, scratch[i])))
+        }
+    }
 }

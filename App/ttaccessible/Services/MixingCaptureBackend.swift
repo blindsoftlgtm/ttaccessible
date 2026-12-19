@@ -107,7 +107,10 @@ final class StreamMixer {
     /// path). MixingCaptureBackend always gives it one.
     let limiter: PeakLimiter?
 
-    init(inputs: [StreamMixerInput], limiter: PeakLimiter? = nil) {
+    static let systemCushion = 5760 // 120 ms for irregular whole-Mac delivery
+    let targetFrames: Int
+    init(inputs: [StreamMixerInput], limiter: PeakLimiter? = nil, systemAudio: Bool = false) {
+        targetFrames = systemAudio ? Self.systemCushion : Self.cushionFrames
         sources = inputs.map(Source.init)
         self.limiter = limiter
     }
@@ -155,19 +158,19 @@ final class StreamMixer {
 
         if source.primed == false {
             // Silent until a full cushion has built up, then play from it.
-            guard source.ahead >= Double(Self.cushionFrames) else { return }
-            trim(source, toAhead: Self.cushionFrames)
+            guard source.ahead >= Double(targetFrames) else { return }
+            trim(source, toAhead: targetFrames)
             source.primed = true
-            source.smoothedFill = Double(Self.cushionFrames)
+            source.smoothedFill = Double(targetFrames)
             source.ratio = 1
-        } else if source.ahead > Double(Self.overrunFrames) {
-            trim(source, toAhead: Self.cushionFrames)
-            source.smoothedFill = Double(Self.cushionFrames)
+        } else if source.ahead > Double(targetFrames * 5) {
+            trim(source, toAhead: targetFrames)
+            source.smoothedFill = Double(targetFrames)
             source.skips += 1
         }
 
         source.smoothedFill += (source.ahead - source.smoothedFill) * Self.fillSmoothing
-        let error = (source.smoothedFill - Double(Self.cushionFrames)) / Double(Self.cushionFrames)
+        let error = (source.smoothedFill - Double(targetFrames)) / Double(targetFrames)
         source.ratio = 1 + max(-Self.maxRateDeviation, min(Self.maxRateDeviation, error * Self.rateGain))
 
         let channels = Self.channels
@@ -257,8 +260,8 @@ final class MixingCaptureBackend: DeviceStreamCaptureBackend {
     /// Delay the mix adds between capture and the stream's ring: the cushion, half a beat on
     /// average, and the limiter's look-ahead. The voice-sync measurement only sees the
     /// stream's ring, so it is told (MediaSyncClock.setAddedLatency).
-    static var addedLatencySeconds: Double {
-        StreamMixer.cushionSeconds + Double(beatMilliseconds) / 2_000
+    var addedLatencySeconds: Double {
+        Double(mixer.targetFrames) / StreamMixer.sampleRate + Double(Self.beatMilliseconds) / 2_000
             + PeakLimiter.lookaheadSeconds(sampleRate: StreamMixer.sampleRate)
     }
 
@@ -281,12 +284,12 @@ final class MixingCaptureBackend: DeviceStreamCaptureBackend {
     private var beatsSinceDiagnostic = 0
     private var scratch: [Int16] = []
 
-    init(parts: [Part], output: AudioDeviceStreamSource.PCMRing) {
+    init(parts: [Part], output: AudioDeviceStreamSource.PCMRing, systemAudio: Bool = false) {
         self.parts = parts
         self.output = output
         self.mixer = StreamMixer(inputs: parts.map(\.ring),
                                  limiter: PeakLimiter(channels: StreamMixer.channels,
-                                                      sampleRate: StreamMixer.sampleRate))
+                                                      sampleRate: StreamMixer.sampleRate), systemAudio: systemAudio)
     }
 
     deinit {
