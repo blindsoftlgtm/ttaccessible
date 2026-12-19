@@ -5,6 +5,254 @@
         <link>https://github.com/blindsoftlgtm/ttaccessible/releases</link>
         <description>Signed updates for the blindsoftlgtm fork.</description>
         <item>
+            <title>2.0.0-beta.4</title>
+            <pubDate>Sat, 19 Dec 2026 11:13:50 +0000</pubDate>
+            <link>https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v2.0.0-beta.4</link>
+            <sparkle:channel>beta</sparkle:channel>
+            <sparkle:version>70</sparkle:version>
+            <sparkle:shortVersionString>2.0.0-beta.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <description xml:lang="en" sparkle:format="html"><![CDATA[<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ttaccessible-2.0.0-beta.4-70</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #1d1d1f;
+  --muted: #6e6e73;
+  --code-bg: #f5f5f7;
+  --link: #0066cc;
+  --link-hover: #0040a0;
+  --rule: #e5e5ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1e1e;
+    --fg: #ececec;
+    --muted: #a0a0a0;
+    --code-bg: #2d2d2d;
+    --link: #4eaaff;
+    --link-hover: #82c4ff;
+    --rule: #3a3a3a;
+  }
+}
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+  padding: 1rem 1.25rem 1.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3, h4 {
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 1.4em 0 0.5em;
+}
+h1 { font-size: 1.35rem; }
+h2 { font-size: 1.15rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.2em; }
+h3 { font-size: 1.02rem; }
+h4 { font-size: 0.95rem; color: var(--muted); }
+p { margin: 0.6em 0; }
+ul, ol { padding-left: 1.4em; margin: 0.6em 0; }
+li { margin: 0.25em 0; }
+li > p { margin: 0.3em 0; }
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus { color: var(--link-hover); text-decoration: underline; }
+code {
+  background: var(--code-bg);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+}
+pre {
+  background: var(--code-bg);
+  padding: 0.75em 1em;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.88em;
+  line-height: 1.45;
+}
+pre code { background: transparent; padding: 0; border-radius: 0; }
+blockquote {
+  border-left: 3px solid var(--rule);
+  margin: 0.8em 0;
+  padding: 0.1em 0 0.1em 1em;
+  color: var(--muted);
+}
+hr { border: 0; border-top: 1px solid var(--rule); margin: 1.5em 0; }
+strong { font-weight: 600; }
+</style>
+</head>
+<body>
+<h2 id="ttaccessible-20-beta-4-build-70">TTAccessible 2.0 beta 4 (build
+70)</h2>
+<h3 id="stream-source-mixer">Stream Source Mixer</h3>
+<ul>
+<li>During live audio sharing, press <strong>Command–Option–A</strong>
+and choose <strong>Stream Source Mixer</strong>, or use the button above
+the channel mixer.</li>
+<li>Choose an input by name. Volume ranges from 0% to 200%. Pan ranges
+from full left through centre to full right. Changes affect listeners
+immediately. Stereo playback is needed to hear separation.</li>
+<li>Applications selected together have separate controls. Sources added
+during a broadcast start at 100% and centre. Existing settings remain in
+place.</li>
+<li>At centre, stereo channels stay separate. At either extreme, both
+channels are combined on the chosen side. Whole-computer audio also has
+these controls and still blocks additional sources.</li>
+<li><strong>Reset This Source</strong> restores only that input.
+<strong>Done</strong> keeps the settings until the broadcast ends. The
+mixer does not change your saved settings for other listeners or apply
+to file and URL streams.</li>
+</ul>
+<h3 id="whole-mac-audio">Whole-Mac audio</h3>
+<ul>
+<li>All audio from this Mac now buffers 120 ms of incoming sound before
+mixing to absorb uneven delivery. This adds a small delay. Other
+source-only mixes retain their original timing.</li>
+<li>On the Core Audio process tap path, loud overlapping sounds are
+limited before integer conversion to reduce clipping. When you stop, the
+audio log reports how much peak reduction occurred. It does not store
+the audio.</li>
+<li>Tested with simulated delays and stereo peaks. Live listener testing
+is still needed.</li>
+</ul>
+<p>Requires macOS 13 or later. Signed for Sparkle updates. The app is ad
+hoc signed and has not been notarised by Apple. macOS may block manual
+launch.</p>
+</body>
+</html>]]></description>
+            <description xml:lang="fr" sparkle:format="html"><![CDATA[<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ttaccessible-2.0.0-beta.4-70.fr</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #1d1d1f;
+  --muted: #6e6e73;
+  --code-bg: #f5f5f7;
+  --link: #0066cc;
+  --link-hover: #0040a0;
+  --rule: #e5e5ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1e1e;
+    --fg: #ececec;
+    --muted: #a0a0a0;
+    --code-bg: #2d2d2d;
+    --link: #4eaaff;
+    --link-hover: #82c4ff;
+    --rule: #3a3a3a;
+  }
+}
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+  padding: 1rem 1.25rem 1.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3, h4 {
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 1.4em 0 0.5em;
+}
+h1 { font-size: 1.35rem; }
+h2 { font-size: 1.15rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.2em; }
+h3 { font-size: 1.02rem; }
+h4 { font-size: 0.95rem; color: var(--muted); }
+p { margin: 0.6em 0; }
+ul, ol { padding-left: 1.4em; margin: 0.6em 0; }
+li { margin: 0.25em 0; }
+li > p { margin: 0.3em 0; }
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus { color: var(--link-hover); text-decoration: underline; }
+code {
+  background: var(--code-bg);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+}
+pre {
+  background: var(--code-bg);
+  padding: 0.75em 1em;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.88em;
+  line-height: 1.45;
+}
+pre code { background: transparent; padding: 0; border-radius: 0; }
+blockquote {
+  border-left: 3px solid var(--rule);
+  margin: 0.8em 0;
+  padding: 0.1em 0 0.1em 1em;
+  color: var(--muted);
+}
+hr { border: 0; border-top: 1px solid var(--rule); margin: 1.5em 0; }
+strong { font-weight: 600; }
+</style>
+</head>
+<body>
+<h2 id="ttaccessible-20-bêta-4-version-70">TTAccessible 2.0 bêta 4
+(version 70)</h2>
+<h3 id="mixeur-des-sources-diffusées">Mixeur des sources diffusées</h3>
+<ul>
+<li>Pendant une diffusion audio en direct, appuyez sur <strong>Commande
++ Option + A</strong> puis choisissez <strong>Mixeur des sources
+diffusées</strong> ou utilisez le bouton au-dessus du mixeur du
+canal.</li>
+<li>Choisissez une entrée et réglez le volume de 0 à 200 % et le
+panoramique de gauche à droite. Les changements sont immédiats. Utilisez
+une écoute stéréo pour entendre la séparation.</li>
+<li>Les applications sélectionnées ensemble disposent de réglages
+indépendants. Les nouvelles sources démarrent à 100 % au centre sans
+modifier les autres réglages.</li>
+<li>Le centre conserve la stéréo. Aux extrémités, les deux canaux sont
+réunis du côté choisi. Le son de tout le Mac dispose aussi de ces
+réglages et bloque toujours l’ajout de sources.</li>
+<li><strong>Réinitialiser cette source</strong> ne modifie que la source
+choisie. <strong>Terminé</strong> conserve les réglages jusqu’à la fin
+de la diffusion. Ces réglages ne concernent pas les fichiers et les
+adresses.</li>
+</ul>
+<h3 id="son-de-tout-le-mac">Son de tout le Mac</h3>
+<ul>
+<li>Le mixeur garde 120 ms de son en mémoire pour absorber les
+irrégularités de capture du son de tout le Mac. Cela ajoute un léger
+délai. Les autres mixages conservent leur temporisation.</li>
+<li>Avec la capture Core Audio par tap, le limiteur réduit les crêtes
+avant la conversion en nombres entiers. À l’arrêt, le journal indique la
+réduction appliquée sans enregistrer le son.</li>
+<li>Les essais ont simulé des retards et des crêtes stéréo. Un essai en
+direct reste nécessaire.</li>
+</ul>
+<p>Nécessite macOS 13 ou ultérieur. Mise à jour signée pour Sparkle.
+L’application utilise une signature ad hoc sans notarisation Apple.
+macOS peut bloquer le lancement manuel.</p>
+</body>
+</html>]]></description>
+            <enclosure url="https://github.com/blindsoftlgtm/ttaccessible/releases/download/v2.0.0-beta.4/ttaccessible-2.0.0-beta.4-70.zip" length="70984354" type="application/octet-stream" sparkle:edSignature="C3dxSDCR0TZ/9vvPBB8D8HA2AA9fV0NDmybcBwdr9NUeTis/3n1vYBtvwFHEnRT4hmSITSKQ4YX2UvkWF9udBA=="/>
+        </item>
+        <item>
             <title>2.0.0-beta.3</title>
             <pubDate>Sat, 12 Dec 2026 16:04:35 +0000</pubDate>
             <link>https://github.com/blindsoftlgtm/ttaccessible/releases/tag/v2.0.0-beta.3</link>
